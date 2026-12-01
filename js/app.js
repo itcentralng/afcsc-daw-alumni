@@ -1,9 +1,13 @@
 /* =========================================================================
-   ALUMNI — kiosk app. Plain JS + bundled GSAP.
+   ALUMNI — AFCSC Jaji · Department of Air Warfare.
+   Home (two course options) -> warp transition -> course wall -> detail.
+   Plain JS + bundled GSAP. CSS keyframes handle the looping ambience
+   (Ken Burns, grain); GSAP drives the choreographed sequences.
    ========================================================================= */
 (function () {
   'use strict';
 
+  /* ------------------------------------------------------------- stage fit */
   var stage = document.getElementById('stage');
   function fit() {
     var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
@@ -11,453 +15,501 @@
   }
   window.addEventListener('resize', fit); fit();
 
-  var SNAP = /[?&]snap=/.test(location.search);
-  var ERAS = ALUMNI.eras, PEOPLE = ALUMNI.people;
+  var PEOPLE = ALUMNI.people || [];
   var byId = {};
   PEOPLE.forEach(function (p) { byId[p.id] = p; });
 
-  var W = 1920;
-  var index = 0;
-  var courseFilter = 'all';
+  var SNAP = /[?&]snap=/.test(location.search);
 
-  /* ---------------------------------------------------------------- helpers */
-  function initials(name) {
-    return name.split(' ').filter(function (w) { return w.length > 2; })
-      .slice(0, 2).map(function (w) { return w[0]; }).join('');
+  /* ------------------------------------------------------------ rank meta */
+  var RANK_LABEL = {
+    'Gp Capt': 'Group Captain',
+    'Wg Cdr': 'Wing Commander',
+    'Lt Col': 'Lieutenant Colonel',
+    'Sqn Ldr': 'Squadron Leader',
+    'Maj': 'Major',
+    'Lt Cdr': 'Lieutenant Commander',
+    'Capt': 'Captain',
+    'Mr': 'Mr',
+    'Mrs': 'Mrs',
+    'Civilian': 'Civilian'
+  };
+  var MONO = {
+    'Maj': 'MAJOR', 'Lt Col': 'LT COL', 'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
+  };
+  // short initials used on the rank sub-navigation
+  var RANK_ABBR = {
+    'Gp Capt': 'GP CAPT', 'Wg Cdr': 'WG CDR', 'Lt Col': 'LT COL',
+    'Sqn Ldr': 'SQN LDR', 'Maj': 'MAJ', 'Lt Cdr': 'LT CDR', 'Capt': 'CAPT',
+    'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
+  };
+  var RANK_ORDER = {
+    sc: ['Gp Capt', 'Wg Cdr', 'Lt Col', 'Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Mr', 'Mrs', 'Civilian'],
+    jc: ['Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Mr', 'Mrs', 'Civilian']
+  };
+  var AFS_LABEL = {
+    'NAF': 'Nigerian Air Force', 'NN': 'Nigerian Navy', 'GAF': 'Ghana Armed Forces',
+    'TAF': 'Tanzania', 'UAF': 'Uganda', 'ZAF': 'Zimbabwe', 'ZM': 'Zambia', 'TANZAIAN': 'Tanzania',
+    'SUP': 'Supply', 'SUPPLY': 'Supply',
+    'ENGR': 'Engineering', 'ENGINEERING': 'Engineering', 'C-ENGR': 'Engineering', 'AC ENGR': 'Engineering', 'ACE': 'Aircraft Engineering',
+    'ADMIN': 'Administration', 'ADMIN/PERS': 'Administration', 'ADM': 'Administration',
+    'MED': 'Medical', 'MED LAB': 'Medical Laboratory', 'DENTAL': 'Dental', 'DENTAL TECH': 'Dental Technology',
+    'NURSING': 'Nursing', 'NURS': 'Nursing', 'PHYSIO': 'Physiotherapy', 'PHARM': 'Pharmacy',
+    'OPTOMET': 'Optometry', 'LAB': 'Laboratory', 'PSYCH': 'Psychology',
+    'PILOT': 'Pilot', 'PLT': 'Pilot',
+    'FIN': 'Finance', 'PAY': 'Finance',
+    'INT': 'Intelligence', 'NIA': 'National Intelligence Agency', 'DIA': 'Defence Intelligence Agency',
+    'REGT': 'Regiment', 'REGT/SOF': 'Regiment', 'REG/SOF': 'Regiment',
+    'OPS': 'Operations', 'GD': 'General Duties',
+    'EE': 'Electrical Engineering', 'E-E': 'Electrical & Electronics Engineering',
+    'EDN': 'Education', 'EDUCATION': 'Education',
+    'ATC': 'Air Traffic Control', 'ATCA': 'Air Traffic Control', 'ATCO': 'Air Traffic Control',
+    'WKS': 'Works', 'WORKS': 'Works',
+    'INFO': 'Information',
+    'ARMT': 'Armament',
+    'AIR PROVOST': 'Air Provost', 'AIR POLICE': 'Air Police', 'AP': 'Air Provost',
+    'AMT': 'Aircraft Maintenance Technology',
+    'ICT': 'Information & Communications Technology', 'IT': 'Information Technology',
+    'LEGAL': 'Legal', 'LAW': 'Legal',
+    'CHAPLAIN': 'Chaplaincy', 'IMAM': 'Chaplaincy',
+    'PE/SPORT': 'Physical Education', 'RADAR': 'Radar',
+    'UAV OPTR': 'UAV Operator', 'MET': 'Meteorology',
+    'C-E': 'Communications & Electronics', 'COMMS': 'Communications',
+    'CIS': 'Communications & Information Systems',
+    'CATERING': 'Catering', 'CAT': 'Catering', 'MUSIC': 'Music', 'STAT': 'Statistics',
+    'Q/SURVEY': 'Quantity Surveying', 'QS': 'Quantity Surveying',
+    'FIRE/SAFETY': 'Fire & Safety', 'INFANTRY': 'Infantry', 'AIR DEF': 'Air Defence',
+    'NPS': 'Nigeria Police Service', 'BLD TECH': 'Building Technology',
+    'BUILD TECH': 'Building Technology', 'BUILD/SOF': 'Building Technology',
+    'LIBRARIAN': 'Librarian', 'INST': 'Instruction', 'MOD': 'Ministry of Defence',
+    'MOD/CIV': 'Ministry of Defence', 'ENFORCE': 'Enforcement', 'DSS/OPS': 'DSS Operations',
+    'NAV': 'Navigation'
+  };
+
+  function monoText(rank) { return MONO[rank] || rank.toUpperCase(); }
+  function titleCaseWord(w) {
+    var l = w.toLowerCase();
+    return l.charAt(0).toUpperCase() + l.slice(1);
   }
-  /* Maj has no insignia in the supplied set (major_general.png is a two-star
-     general's board, a different rank) — so it falls back to a typographic
-     plate rather than borrowing the wrong badge. */
-  function monoText(p) {
-    if (p.rank === 'Maj') return 'MAJOR';
-    return p.rank.replace(' (N)', '').toUpperCase();
+  function afsLabel(afs) {
+    if (!afs) return '—';
+    var raw = afs.trim();
+    var u = raw.toUpperCase();
+    if (u === 'N/A' || u === 'NIL' || u === '-') return '—';
+    if (AFS_LABEL[u]) return AFS_LABEL[u];
+    return raw.split(' ').map(function (tok) {
+      if (tok === tok.toUpperCase() && tok.length <= 3) return tok;
+      return titleCaseWord(tok);
+    }).join(' ');
   }
-  function rankPlate(p, cls) {
-    if (p.rankImg) {
-      return '<div class="' + (cls || 'rank-img') + '"><img src="' + p.rankImg + '" alt=""></div>';
+  function surnameKey(name) {
+    var t = name.split(' '); return t[t.length - 1].toLowerCase() + '|' + name.toLowerCase();
+  }
+  function rankPlate(rank, img, cls) {
+    if (img) return '<div class="' + (cls || '') + '"><img src="' + img + '" alt="' + rank + '"></div>';
+    return '<div class="' + (cls || '') + '"><span class="mono">' + monoText(rank) + '</span></div>';
+  }
+
+  /* ------------------------------------------------------------ home init */
+  var home = document.getElementById('home');
+  var course = document.getElementById('course');
+  var detail = document.getElementById('detail');
+  var warp = document.getElementById('warp');
+
+  function initHome() {
+    var sc = PEOPLE.filter(function (p) { return p.course === 'sc'; });
+    var jc = PEOPLE.filter(function (p) { return p.course === 'jc'; });
+    document.querySelector('[data-count="sc"]').textContent = sc.length + ' on the wall';
+    document.querySelector('[data-count="jc"]').textContent = jc.length
+      ? (jc.length + ' on the wall')
+      : 'Roll coming soon';
+    renderBadges('sc', sc);
+    renderBadges('jc', jc);
+  }
+  function renderBadges(courseId, list) {
+    var el = document.querySelector('[data-badges="' + courseId + '"]');
+    var order = RANK_ORDER[courseId] || [];
+    var present = {};
+    list.forEach(function (p) { present[p.rank] = true; });
+    var ranks = order.filter(function (r) { return present[r]; });
+    if (!ranks.length) {
+      el.innerHTML = '<span class="cc-soon">Being compiled</span>';
+      return;
     }
-    return '<div class="' + (cls || 'rank-img') + '"><span class="mono">' + monoText(p) + '</span></div>';
-  }
-  function courseName(id) { return id === 'sc' ? 'Senior Course' : 'Junior Course'; }
-  function personCard(p) {
-    return '<button class="acard" data-person="' + p.id + '">' +
-      rankPlate(p) +
-      '<div class="an">' + p.name + '</div>' +
-      '<div class="ar">' + p.rank + ' · ' + courseName(p.course) + '</div>' +
-      '<div class="ay">' + p.year + '</div>' +
-      (p.best ? '<span class="badge-best">Best participant</span>' : '') +
-      '</button>';
+    el.innerHTML = ranks.slice(0, 6).map(function (r) {
+      var p = list.filter(function (x) { return x.rank === r; })[0];
+      return rankPlate(r, p.rankImg, '');
+    }).join('');
   }
 
   /* ------------------------------------------------------------ background */
+  var BG = ['parade', 'hall', 'flight', 'cockpit', 'tarmac', 'salute', 'podium', 'line', 'handshake'];
   var bgStack = document.getElementById('bg-stack');
-  bgStack.innerHTML = '<div class="scrim"></div>' + ERAS.map(function (e, i) {
-    return '<div class="bg-layer" data-i="' + i + '" style="background-image:url(assets/img/bg/' + e.bg + '.jpg)"></div>';
+  bgStack.innerHTML = BG.map(function (b, i) {
+    return '<div class="bg-layer' + (i === 0 ? ' is-on' : '') + '" style="background-image:url(assets/img/bg/' + b + '.jpg)"></div>';
   }).join('');
-
-  /* ----------------------------------------------------------------- track */
-  var track = document.getElementById('track');
-  track.innerHTML = ERAS.map(function (e, i) {
-    var members = e.members.map(function (id) { return byId[id]; }).filter(Boolean);
-    var acards = members.slice(0, 4).map(personCard).join('');
-    var cards = e.cards.map(function (c, k) {
-      return '<figure class="fcard fcard--' + (k ? 'b' : 'a') + '">' +
-        '<img src="assets/img/cards/' + c + '.jpg" alt="">' +
-        '<figcaption class="cap"><span>' + (k ? 'The College' : 'The work') + '</span><i>' + (k ? 'Jaji' : 'Air power') + '</i></figcaption>' +
-        '</figure>';
-    }).join('');
-
-    return '<article class="panel" data-i="' + i + '">' +
-      '<div class="ghost-year">' + e.year + '</div>' +
-      '<div class="p-body">' +
-        '<div class="p-kicker">' + e.kicker + '</div>' +
-        '<h2 class="p-title">' + e.title + '</h2>' +
-        '<p class="p-text">' + e.text + '</p>' +
-      '</div>' +
-      '<div class="p-cards">' + cards + '</div>' +
-      (acards ? '<div class="p-alumni" data-members="' + e.members.length + '">' + acards + '</div>' : '') +
-      '</article>';
-  }).join('');
-
-  var panels = Array.prototype.slice.call(track.querySelectorAll('.panel'));
   var bgLayers = Array.prototype.slice.call(bgStack.querySelectorAll('.bg-layer'));
+  var bgIndex = 0;
+  setInterval(function () {
+    bgIndex = (bgIndex + 1) % bgLayers.length;
+    bgLayers.forEach(function (l, k) { l.classList.toggle('is-on', k === bgIndex); });
+  }, 9000);
 
-  /* ------------------------------------------------------------------- rail */
-  var ticks = document.getElementById('rail-ticks');
-  ticks.innerHTML = ERAS.map(function (e, i) {
-    return '<button class="tick" data-i="' + i + '"><span>' + e.year + '</span><em>' + e.kicker + '</em></button>';
-  }).join('');
+  /* ----------------------------------------------------------- course wall */
+  var courseWall = document.getElementById('course-wall');
+  var courseTitle = document.getElementById('course-title');
+  var courseCount = document.getElementById('course-count');
+  var courseBgImg = document.getElementById('course-bg-img');
+  var courseScroll = document.getElementById('course-scroll');
+  var searchInput = document.getElementById('search');
+  var rankNav = document.getElementById('rank-nav');
+  var currentCourse = 'sc';
+  var currentGroups = [];
 
-  var railFill = document.getElementById('rail-fill');
-  var tickEls = Array.prototype.slice.call(ticks.querySelectorAll('.tick'));
-
-  /* -------------------------------------------------------------- animations */
-  function splitWords(el) {
-    if (!el || el.dataset.split) return el && el.querySelectorAll('span.w');
-    el.dataset.split = '1';
-    el.innerHTML = el.textContent.split(' ').map(function (w) {
-      return '<span class="w" style="display:inline-block;overflow:hidden;vertical-align:top"><span style="display:inline-block">' + w + '&nbsp;</span></span>';
-    }).join('');
-    return el.querySelectorAll('span.w > span');
+  function buildGroups(courseId) {
+    var list = PEOPLE.filter(function (p) { return p.course === courseId; });
+    var order = RANK_ORDER[courseId] || [];
+    var byRank = {}, groups = [], seen = {};
+    list.forEach(function (p) { (byRank[p.rank] = byRank[p.rank] || []).push(p); });
+    order.forEach(function (r) {
+      if (byRank[r]) { groups.push({ rank: r, list: byRank[r] }); seen[r] = true; }
+    });
+    Object.keys(byRank).forEach(function (r) { if (!seen[r]) groups.push({ rank: r, list: byRank[r] }); });
+    groups.forEach(function (g) { g.list.sort(function (a, b) { return surnameKey(a.name).localeCompare(surnameKey(b.name)); }); });
+    return { list: list, groups: groups };
   }
 
-  function enterPanel(i, instant) {
-    var p = panels[i];
-    if (!p) return;
-    var words = splitWords(p.querySelector('.p-title'));
-    var kill = ['.ghost-year', '.p-kicker', '.p-text', '.fcard', '.acard']
-      .map(function (s) { return p.querySelectorAll(s); });
+  function cardHTML(p) {
+    return '<button class="name-card" data-person="' + p.id + '" data-name="' + p.name + '">' +
+      '<span class="nc-img">' + (p.rankImg
+        ? '<img src="' + p.rankImg + '" alt="' + p.rank + '">'
+        : '<span class="mono">' + monoText(p.rank) + '</span>') + '</span>' +
+      '<span class="nc-body"><span class="nc-name">' + p.name + '</span>' +
+      '<span class="nc-sub">' + p.rank + (p.country !== 'Nigeria' ? ' · ' + p.country : '') + '</span></span>' +
+      '</button>';
+  }
 
-    var targets = [words].concat(kill).filter(function (t) { return t && t.length; });
+  function groupId(rank) { return 'rank-' + rank.replace(/[^a-z0-9]+/gi, '-').toLowerCase(); }
 
-    if (instant) {
-      if (targets.length) gsap.set(targets, { clearProps: 'all' });
+  function renderCourse(courseId) {
+    currentCourse = courseId;
+    var data = buildGroups(courseId);
+    currentGroups = data.groups;
+    var title = courseId === 'sc' ? 'Senior Course' : 'Junior Course';
+    courseTitle.textContent = title;
+    courseCount.textContent = data.list.length ? (data.list.length + ' names') : '';
+    courseBgImg.style.backgroundImage = 'url(assets/img/bg/' + (courseId === 'sc' ? 'podium' : 'line') + '.jpg)';
+
+    if (!data.groups.length) {
+      course.classList.add('course--empty');
+      courseWall.innerHTML =
+        '<div class="course-empty">' +
+          '<div class="ce-mark">' +
+            '<img src="assets/img/logos/afcsc.jpg" alt="">' +
+          '</div>' +
+          '<h2 class="ce-title">The Junior Course roll is on its way</h2>' +
+          '<p class="ce-text">Names for the Junior Course are still being compiled by the ' +
+            'Department of Air Warfare. Please check back soon — the Senior Course roll is ' +
+            'available to explore now.</p>' +
+          '<button class="ce-back" id="ce-back">Back to courses</button>' +
+        '</div>';
+      var cb = document.getElementById('ce-back');
+      if (cb) cb.onclick = goHome;
+      renderRankNav([]);
+      searchInput.value = '';
+      courseScroll.scrollTop = 0;
       return;
     }
 
-    var tl = gsap.timeline();
-    var setIf = function (t, vars) { if (t && t.length) gsap.set(t, vars); };
-    setIf(kill[0], { opacity: 0, y: 50 });
-    setIf(kill[1], { opacity: 0, x: -22 });
-    setIf(words, { yPercent: 115 });
-    setIf(kill[2], { opacity: 0, y: 22 });
-    setIf(kill[3], { opacity: 0, y: 46, rotate: 0 });
-    setIf(kill[4], { opacity: 0, y: 34 });
+    course.classList.remove('course--empty');
+    courseWall.innerHTML = data.groups.map(function (g, gi) {
+      return '<section class="rank-group" id="' + groupId(g.rank) + '" style="animation-delay:' + (gi * 0.06) + 's">' +
+        '<header class="rank-head">' +
+          '<span class="rank-badge">' + (g.list[0].rankImg
+            ? '<img src="' + g.list[0].rankImg + '" alt="">'
+            : '<span class="mono">' + monoText(g.rank) + '</span>') + '</span>' +
+          '<h2 class="rank-title">' + (RANK_LABEL[g.rank] || g.rank) + '</h2>' +
+          '<span class="rank-rule"></span>' +
+          '<span class="rank-count">' + g.list.length + '</span>' +
+        '</header>' +
+        '<div class="rank-grid">' + g.list.map(cardHTML).join('') + '</div>' +
+      '</section>';
+    }).join('');
 
-    tl.to(kill[0], { opacity: 1, y: 0, duration: 1.1, ease: 'power3.out' }, 0)
-      .to(kill[1], { opacity: 1, x: 0, duration: .7, ease: 'power2.out' }, .1)
-      .to(words, { yPercent: 0, duration: .9, ease: 'power4.out', stagger: .05 }, .16)
-      .to(kill[2], { opacity: 1, y: 0, duration: .8, ease: 'power2.out' }, .45)
-      .to(kill[3], { opacity: 1, y: 0, duration: .9, stagger: .14, ease: 'power3.out' }, .5)
-      .to(kill[4], { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power2.out' }, .75);
+    renderRankNav(data.groups);
+    searchInput.value = '';
+    courseScroll.scrollTop = 0;
+    applyFilter('');
   }
 
-  function setActive(i, instant) {
-    index = Math.max(0, Math.min(ERAS.length - 1, i));
-    gsap.to(track, { x: -index * W, duration: instant ? 0 : .95, ease: 'power3.inOut' });
-    bgLayers.forEach(function (l, k) { l.classList.toggle('is-on', k === index); });
-    var on = bgLayers[index];
-    if (on && !instant) {
-      gsap.fromTo(on, { scale: 1.08 }, { scale: 1, duration: 1.6, ease: 'power2.out' });
-    }
-    tickEls.forEach(function (t, k) { t.classList.toggle('is-on', k === index); });
-    var note = document.getElementById('rail-note');
-    if (note) {
-      var b = ERAS[index].band[0];
-      note.innerHTML = '<b>' + b[0] + '</b>' + b[1];
-    }
-    railFill.style.width = (ERAS.length > 1 ? (index / (ERAS.length - 1)) * 100 : 100) + '%';
-    enterPanel(index, instant);
+  function renderRankNav(groups) {
+    rankNav.style.display = groups.length ? '' : 'none';
+    rankNav.innerHTML = groups.map(function (g) {
+      return '<button class="rank-nav-btn" data-target="' + groupId(g.rank) + '">' +
+        (g.list[0].rankImg
+          ? '<img src="' + g.list[0].rankImg + '" alt="">'
+          : '<span class="mono">' + monoText(g.rank) + '</span>') +
+        '<span class="rn-label"><span class="rn-name">' + (RANK_ABBR[g.rank] || g.rank.toUpperCase()) + '</span>' +
+        '<span class="rn-count">' + g.list.length + ' names</span></span>' +
+      '</button>';
+    }).join('');
   }
 
-  /* -------------------------------------------------------------------- drag */
-  var dragging = false, startX = 0, startTrack = 0, moved = 0;
-
-  function pointerDown(e) {
-    if (e.target.closest('.nav-btn, .chip, .round, .tick, .acard, .gcard, .kiosk-close, .exit-panel')) return;
-    dragging = true; moved = 0;
-    startX = (e.touches ? e.touches[0].clientX : e.clientX);
-    startTrack = gsap.getProperty(track, 'x');
-    gsap.killTweensOf(track);
-    stage.setPointerCapture && e.pointerId != null && stage.setPointerCapture(e.pointerId);
-  }
-  function pointerMove(e) {
-    if (!dragging) return;
-    var x = (e.touches ? e.touches[0].clientX : e.clientX);
-    var dx = (x - startX) * scaleFactor();
-    moved = Math.abs(dx);
-    var next = startTrack + dx;
-    var min = -(ERAS.length - 1) * W;
-    if (next > 60) next = 60 + (next - 60) * .3;
-    if (next < min - 60) next = min - 60 + (next - min + 60) * .3;
-    gsap.set(track, { x: next });
-  }
-  function pointerUp() {
-    if (!dragging) return;
-    dragging = false;
-    var x = gsap.getProperty(track, 'x');
-    var target = Math.round(-x / W);
-    if (moved < 24) { setActive(index); return; }
-    setActive(target);
-  }
-  function scaleFactor() {
-    return Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-  }
-
-  ['pointerdown', 'touchstart'].forEach(function (ev) {
-    document.getElementById('timeline').addEventListener(ev, pointerDown, { passive: true });
-  });
-  /* move/up go on window: pointer capture on #stage retargets them away from
-     #timeline, so listening there would never see the release */
-  ['pointermove', 'touchmove'].forEach(function (ev) {
-    window.addEventListener(ev, pointerMove, { passive: true });
-  });
-  ['pointerup', 'pointercancel', 'touchend'].forEach(function (ev) {
-    window.addEventListener(ev, pointerUp, { passive: true });
-  });
-
-  document.querySelectorAll('[data-step]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      setActive(index + parseInt(b.getAttribute('data-step'), 10));
-    });
-  });
-  tickEls.forEach(function (t) {
-    t.addEventListener('click', function () { setActive(parseInt(t.getAttribute('data-i'), 10)); });
-  });
-
-  /* ------------------------------------------------------------------- chips */
-  document.getElementById('course-chips').addEventListener('click', function (e) {
-    var b = e.target.closest('.chip'); if (!b) return;
-    document.querySelectorAll('#course-chips .chip').forEach(function (c) { c.classList.remove('is-on'); });
-    b.classList.add('is-on');
-    courseFilter = b.getAttribute('data-course');
-    applyFilter();
-  });
-
-  function applyFilter() {
-    track.querySelectorAll('.p-alumni').forEach(function (row) {
+  function applyFilter(q) {
+    q = (q || '').trim().toLowerCase();
+    var groups = courseWall.querySelectorAll('.rank-group');
+    var total = 0;
+    groups.forEach(function (g) {
       var shown = 0;
-      row.querySelectorAll('.acard').forEach(function (c) {
-        var p = byId[c.getAttribute('data-person')];
-        var ok = courseFilter === 'all' || p.course === courseFilter;
+      g.querySelectorAll('.name-card').forEach(function (c) {
+        var name = (c.getAttribute('data-name') || '').toLowerCase();
+        var ok = !q || name.indexOf(q) !== -1;
         c.style.display = ok ? '' : 'none';
         if (ok) shown++;
       });
-      row.style.opacity = shown ? 1 : 0;
+      g.style.display = shown ? '' : 'none';
+      total += shown;
+    });
+    var all = PEOPLE.filter(function (p) { return p.course === currentCourse; }).length;
+    courseCount.textContent = q ? (total + ' of ' + all + ' match') : (total + ' names');
+  }
+
+  /* --------------------------------------------------- rank nav navigation */
+  rankNav.addEventListener('click', function (e) {
+    var b = e.target.closest('.rank-nav-btn');
+    if (!b) return;
+    var target = document.getElementById(b.getAttribute('data-target'));
+    if (target) {
+      var top = target.offsetTop - courseScroll.offsetTop - 8;
+      courseScroll.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+  });
+
+  // highlight the rank currently in view
+  function updateNavSpy() {
+    if (course.classList.contains('is-hidden')) return;
+    var pos = courseScroll.scrollTop + 60;
+    var activeId = '';
+    currentGroups.forEach(function (g) {
+      var el = document.getElementById(groupId(g.rank));
+      if (el && (el.offsetTop - courseScroll.offsetTop) <= pos) activeId = groupId(g.rank);
+    });
+    rankNav.querySelectorAll('.rank-nav-btn').forEach(function (b) {
+      b.classList.toggle('is-on', b.getAttribute('data-target') === activeId);
     });
   }
+  courseScroll.addEventListener('scroll', updateNavSpy, { passive: true });
 
-  /* --------------------------------------------------------------------- nav */
-  var nav = document.getElementById('nav');
-  var CHAPTERS = [
-    { no: '01', label: 'The College', note: '1978 — today', img: 'hall', cap: 'The College · Jaji',
-      act: function () { setActive(0); } },
-    { no: '02', label: 'Junior Course', note: 'Since 1979', img: 'line', cap: 'Junior Course · syndicate room',
-      act: function () { openGallery({ course: 'jc', title: 'Junior Course' }); } },
-    { no: '03', label: 'Senior Course', note: 'Since 1978', img: 'podium', cap: 'Senior Course · the lectern',
-      act: function () { openGallery({ course: 'sc', title: 'Senior Course' }); } },
-    { no: '04', label: 'Best participants', note: 'Each course', img: 'cockpit', cap: 'Best participants · the reward',
-      act: function () { openGallery({ best: true, title: 'Best participants' }); } },
-    { no: '05', label: 'Allied officers', note: '30+ countries', img: 'handshake', cap: 'Allied officers · partner air forces',
-      act: function () { openGallery({ allied: true, title: 'Allied officers' }); } }
-  ];
+  /* ------------------------------------------------------------- detail */
+  var detailCard = document.getElementById('detail-card');
+  var detailScrim = document.getElementById('detail-scrim');
 
-  /* the photograph beside the list follows whichever chapter is under the finger */
-  var navImgs = [document.querySelector('.nav-photo .np-a'), document.querySelector('.nav-photo .np-b')];
-  var navCap = document.getElementById('nav-photo-cap');
-  var navFlip = 0, navCurrent = 'hall';
-
-  function navPhoto(slug, cap) {
-    if (!slug || slug === navCurrent) return;
-    navCurrent = slug;
-    var front = navImgs[navFlip % 2], back = navImgs[(navFlip + 1) % 2];
-    back.src = 'assets/img/cards/' + slug + '.jpg';
-    var swap = function () {
-      back.classList.add('is-on');
-      front.classList.remove('is-on');
-      navFlip++;
-      navCap.textContent = cap;
-    };
-    if (back.complete) swap();
-    else back.onload = swap;
-  }
-
-  var navList = document.getElementById('nav-list');
-  navList.innerHTML = '<div class="nav-head">Chapters</div>' + CHAPTERS.map(function (c, i) {
-    return '<button class="nav-item" data-ch="' + i + '"><i>' + c.no + '</i><span>' + c.label + '</span><em>' + c.note + '</em></button>';
-  }).join('');
-
-  function openNav() {
-    navCurrent = '';
-    navPhoto(CHAPTERS[0].img, CHAPTERS[0].cap);
-    nav.classList.remove('is-hidden');
-    var tl = gsap.timeline();
-    gsap.set('.nav-photo', { opacity: 0, x: -40, rotate: -6 });
-    gsap.set('.nav-head', { opacity: 0, y: 16 });
-    gsap.set('.nav-item', { opacity: 0, y: 46 });
-    gsap.set('.nav-item i', { opacity: 0 });
-    gsap.set('.nav-close', { opacity: 0, scale: .8 });
-    tl.to('.nav-photo', { opacity: 1, x: 0, rotate: -2.5, duration: .9, ease: 'power3.out' }, 0)
-      .to('.nav-head', { opacity: 1, y: 0, duration: .5 }, .1)
-      .to('.nav-item', { opacity: 1, y: 0, duration: .7, stagger: .09, ease: 'power3.out' }, .2)
-      .to('.nav-item i', { opacity: 1, duration: .5, stagger: .09 }, .3)
-      .to('.nav-close', { opacity: 1, scale: 1, duration: .45, ease: 'back.out(1.6)' }, .3);
-  }
-  function closeNav(then) {
-    var tl = gsap.timeline({ onComplete: function () {
-      nav.classList.add('is-hidden');
-      if (then) then();
-    }});
-    tl.to('.nav-item', { opacity: 0, y: 24, duration: .35, stagger: .04, ease: 'power2.in' }, 0)
-      .to('.nav-photo', { opacity: 0, x: -30, duration: .45 }, .05)
-      .to('.nav-close', { opacity: 0, scale: .85, duration: .3 }, 0);
-  }
-
-  navList.addEventListener('mouseover', function (e) {
-    var b = e.target.closest('.nav-item'); if (!b) return;
-    var ch = CHAPTERS[parseInt(b.getAttribute('data-ch'), 10)];
-    navPhoto(ch.img, ch.cap);
-  });
-  navList.addEventListener('focusin', function (e) {
-    var b = e.target.closest('.nav-item'); if (!b) return;
-    var ch = CHAPTERS[parseInt(b.getAttribute('data-ch'), 10)];
-    navPhoto(ch.img, ch.cap);
-  });
-
-  document.getElementById('nav-open').addEventListener('click', openNav);
-  document.getElementById('nav-close').addEventListener('click', function () { closeNav(); });
-  navList.addEventListener('click', function (e) {
-    var b = e.target.closest('.nav-item'); if (!b) return;
-    var ch = CHAPTERS[parseInt(b.getAttribute('data-ch'), 10)];
-    closeNav(function () { ch.act(); });
-  });
-
-  /* ----------------------------------------------------------------- gallery */
-  var gallery = document.getElementById('gallery');
-  var galGrid = document.getElementById('gal-grid');
-  var galChips = document.getElementById('gal-chips');
-  var galFoot = document.getElementById('gal-foot');
-  var galTitle = document.getElementById('gal-title');
-  var galState = { course: 'all', best: false, allied: false, decade: 'all' };
-
-  function openGallery(opts) {
-    galState = { course: opts.course || 'all', best: !!opts.best, allied: !!opts.allied, decade: 'all' };
-    renderGallery();
-    gallery.classList.remove('is-hidden');
-    gsap.fromTo('.gcard', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .5, stagger: .022, ease: 'power2.out' });
-  }
-  function closeGallery() { gallery.classList.add('is-hidden'); }
-
-  function renderGallery() {
-    var chips = [
-      { k: 'course', v: 'all', l: 'All' },
-      { k: 'course', v: 'jc', l: 'Junior' },
-      { k: 'course', v: 'sc', l: 'Senior' },
-      { k: 'best', v: true, l: 'Best participants' },
-      { k: 'allied', v: true, l: 'Allied officers' }
-    ];
-    galChips.innerHTML = chips.map(function (c) {
-      var on = (c.k === 'course' && galState.course === c.v) ||
-               (c.k === 'best' && galState.best) || (c.k === 'allied' && galState.allied);
-      return '<button class="chip' + (on ? ' is-on' : '') + '" data-k="' + c.k + '" data-v="' + c.v + '">' + c.l + '</button>';
-    }).join('');
-
-    var list = PEOPLE.filter(function (p) {
-      if (galState.course !== 'all' && p.course !== galState.course) return false;
-      if (galState.best && !p.best) return false;
-      if (galState.allied && p.country === 'Nigeria') return false;
-      return true;
-    }).sort(function (a, b) { return b.year - a.year; });
-
-    galGrid.innerHTML = list.map(function (p) {
-      return '<button class="gcard" data-person="' + p.id + '">' +
-        '<div class="gi">' + (p.rankImg ? '<img src="' + p.rankImg + '" alt="">' : '<span class="mono">' + monoText(p) + '</span>') + '</div>' +
-        '<div class="gn">' + p.name + '</div>' +
-        '<div class="gm">' + p.rank + ' · ' + courseName(p.course) + ' · ' + p.country + '</div>' +
-        '<div class="gm" style="color:var(--gold)">' + p.year + '</div>' +
-        (p.best ? '<span class="gb">Best participant</span>' : '') +
-        '</button>';
-    }).join('');
-
-    galFoot.innerHTML = '<span>' + list.length + ' on this wall</span><span>Touch a name for the full record</span>';
-    galList = list.map(function (p) { return p.id; });
-    galGrid.classList.toggle('is-sparse', list.length <= 10);
-
-    /* the heading follows whatever is actually on screen */
-    galTitle.textContent = galState.allied ? 'Allied officers'
-      : galState.best ? 'Best participants'
-      : galState.course === 'jc' ? 'Junior Course'
-      : galState.course === 'sc' ? 'Senior Course'
-      : 'Alumni';
-  }
-  var galList = [];
-
-  galChips.addEventListener('click', function (e) {
-    var b = e.target.closest('.chip'); if (!b) return;
-    var k = b.getAttribute('data-k'), v = b.getAttribute('data-v');
-    if (k === 'course') { galState.course = v; galState.best = false; galState.allied = false; }
-    if (k === 'best') { galState.best = !galState.best; galState.allied = false; galState.course = 'all'; }
-    if (k === 'allied') { galState.allied = !galState.allied; galState.best = false; galState.course = 'all'; }
-    renderGallery();
-    gsap.fromTo('.gcard', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: .4, stagger: .015 });
-  });
-
-  document.getElementById('gal-close').addEventListener('click', closeGallery);
-  galGrid.addEventListener('click', function (e) {
-    var b = e.target.closest('.gcard'); if (!b) return;
-    openProfile(b.getAttribute('data-person'), galList);
-  });
-
-  /* ----------------------------------------------------------------- profile */
-  var profile = document.getElementById('profile');
-  var profWrap = document.getElementById('prof-wrap');
-
-  var profList = [], profIndex = 0;
-
-  function defaultList() {
-    return PEOPLE.filter(function (p) {
-      return courseFilter === 'all' || p.course === courseFilter;
-    }).sort(function (a, b) { return b.year - a.year; }).map(function (p) { return p.id; });
-  }
-
-  function openProfile(id, list) {
+  function openDetail(id) {
     var p = byId[id]; if (!p) return;
-    profList = (list && list.length) ? list.slice() : defaultList();
-    profIndex = Math.max(0, profList.indexOf(id));
-    var nextId = profList[(profIndex + 1) % profList.length];
-    var nextName = nextId && nextId !== id ? byId[nextId].name : '';
-    profWrap.innerHTML =
-      '<div class="prof-left">' +
-        '<div class="prof-plate">' +
-          (p.rankImg ? '<img src="' + p.rankImg + '" alt="">' : '<span class="mono">' + monoText(p) + '</span>') +
-        '</div>' +
-        '<div class="prof-rank-type">' + p.rank + ' — rank insignia</div>' +
+    detailCard.innerHTML =
+      '<button class="detail-close" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
+      '<div class="detail-left">' +
+        '<div class="detail-plate">' + (p.rankImg
+          ? '<img src="' + p.rankImg + '" alt="">'
+          : '<span class="mono">' + monoText(p.rank) + '</span>') + '</div>' +
+        '<div class="detail-rank-type">' + p.rank + ' — rank insignia</div>' +
       '</div>' +
-      '<div class="prof-right">' +
-        (nextName ? '<button class="prof-next" id="prof-next">Next' +
-          '<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>' +
-          '<span>' + nextName + '</span></button>' : '') +
-        '<div class="prof-kicker">' + courseName(p.course) + ' · ' + p.year + '</div>' +
-        '<h2 class="prof-name">' + p.name + '</h2>' +
-        '<div class="prof-meta"><span><b>' + p.rank + '</b></span><span>' + p.service + '</span><span>' + p.country + '</span></div>' +
-        (p.best ? '<span class="prof-best">Best participant</span>' : '') +
-        '<div class="prof-rule"></div>' +
-        '<div class="prof-block"><h4>Why they are on this wall</h4><p>' + p.reason + '</p></div>' +
-        '<div class="prof-block"><h4>Achievements</h4><p>' + p.achievements + '</p></div>' +
-        (p.milestones.length ? '<div class="prof-block"><h4>Career</h4><div class="prof-tl">' +
-          p.milestones.map(function (m) { return '<div><b>' + m.year + '</b><span>' + m.text + '</span></div>'; }).join('') +
-        '</div></div>' : '') +
+      '<div class="detail-right">' +
+        '<div class="detail-kicker">' + (p.course === 'sc' ? 'Senior Course' : 'Junior Course') + '</div>' +
+        '<h2 class="detail-name">' + p.name + '</h2>' +
+        '<div class="detail-meta">' +
+          '<span><b>' + p.rank + '</b></span>' +
+          '<span>' + p.service + '</span>' +
+          '<span>' + p.country + '</span>' +
+        '</div>' +
+        '<div class="detail-rule"></div>' +
+        '<div class="detail-facts">' +
+          '<div class="detail-fact"><b>Cohort</b><span>' + (p.cohort || '—') + '</span></div>' +
+          '<div class="detail-fact"><b>Branch / trade</b><span>' + afsLabel(p.afs) + '</span></div>' +
+          '<div class="detail-fact"><b>Service number</b><span>' + (p.svc || '—') + '</span></div>' +
+          '<div class="detail-fact"><b>Service</b><span>' + p.service + '</span></div>' +
+        '</div>' +
       '</div>';
 
-    profile.classList.remove('is-hidden');
-    gsap.fromTo('.prof-left', { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: .7, ease: 'power3.out' });
-    gsap.fromTo('.prof-right > *', { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: .6, stagger: .06, ease: 'power2.out', delay: .1 });
-    document.getElementById('prof-close').onclick = function () { profile.classList.add('is-hidden'); };
-    var nb = document.getElementById('prof-next');
-    if (nb) nb.onclick = function (ev) {
-      ev.stopPropagation();
-      var nid = profList[(profIndex + 1) % profList.length];
-      if (nid && nid !== p.id) openProfile(nid, profList);
-    };
+    detail.classList.remove('is-hidden');
+    gsap.fromTo(detailScrim, { opacity: 0 }, { opacity: 1, duration: .35, ease: 'power2.out' });
+    gsap.fromTo(detailCard, { opacity: 0, scale: .84, y: 46, rotate: -1.4 },
+      { opacity: 1, scale: 1, y: 0, rotate: 0, duration: .55, ease: 'back.out(1.25)' });
+    gsap.fromTo('.detail-left', { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out', delay: .08 });
+    gsap.fromTo('.detail-right > *', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .55, stagger: .07, ease: 'power2.out', delay: .12 });
+
+    document.getElementById('detail-close').onclick = closeDetail;
   }
 
-  document.getElementById('timeline').addEventListener('click', function (e) {
-    var c = e.target.closest('.acard'); if (!c) return;
-    openProfile(c.getAttribute('data-person'), defaultList());
+  function closeDetail() {
+    gsap.to(detailCard, { opacity: 0, scale: .92, y: 20, duration: .3, ease: 'power2.in' });
+    gsap.to(detailScrim, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: function () {
+      detail.classList.add('is-hidden');
+    }});
+  }
+
+  detailScrim.addEventListener('click', closeDetail);
+
+  /* ------------------------------------------------- on-screen keyboard */
+  var keyboard = document.getElementById('keyboard');
+  var kbRows = document.getElementById('kb-rows');
+  var kbValue = document.getElementById('kb-value');
+  var kbField = keyboard.querySelector('.kb-field');
+  var kbDone = document.getElementById('kb-done');
+  var kbQuery = '';
+
+  var KB_LAYOUT = [
+    ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
+    ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
+    ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
+  ];
+  function buildKeyboard() {
+    var html = KB_LAYOUT.map(function (row) {
+      return '<div class="kb-row">' + row.map(function (k) {
+        return '<button class="kb-key" data-key="' + k + '">' + k + '</button>';
+      }).join('') + '</div>';
+    }).join('');
+    html += '<div class="kb-row">' +
+      '<button class="kb-key kb-key--wide" data-key="__clear">Clear</button>' +
+      '<button class="kb-key kb-key--space" data-key=" ">Space</button>' +
+      '<button class="kb-key kb-key--wide kb-key--icon" data-key="__back" aria-label="Backspace">' +
+        '<svg viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z"/><path d="m12 9 6 6M18 9l-6 6"/></svg>' +
+      '</button>' +
+    '</div>';
+    kbRows.innerHTML = html;
+  }
+  buildKeyboard();
+
+  function kbSync() {
+    kbValue.textContent = kbQuery;
+    kbField.classList.toggle('is-empty', kbQuery.length === 0);
+    searchInput.value = kbQuery;
+    applyFilter(kbQuery);
+  }
+  function openKeyboard() {
+    keyboard.classList.remove('is-hidden');
+    keyboard.setAttribute('aria-hidden', 'false');
+    kbQuery = searchInput.value || '';
+    kbSync();
+    gsap.fromTo('.kb-panel', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out' });
+  }
+  function closeKeyboard() {
+    if (keyboard.classList.contains('is-hidden')) return;
+    gsap.to('.kb-panel', { y: 40, opacity: 0, duration: .25, ease: 'power2.in', onComplete: function () {
+      keyboard.classList.add('is-hidden');
+      keyboard.setAttribute('aria-hidden', 'true');
+    }});
+  }
+  kbRows.addEventListener('click', function (e) {
+    var k = e.target.closest('.kb-key');
+    if (!k) return;
+    var key = k.getAttribute('data-key');
+    if (key === '__clear') { kbQuery = ''; }
+    else if (key === '__back') { kbQuery = kbQuery.slice(0, -1); }
+    else if (kbQuery.length < 40) { kbQuery += key; }
+    kbSync();
+  });
+  kbDone.addEventListener('click', closeKeyboard);
+  document.getElementById('search-open').addEventListener('click', openKeyboard);
+  document.querySelector('.search').addEventListener('click', openKeyboard);
+
+  /* ------------------------------------------- warp "suck-in" transition */
+  var warpLines = document.querySelector('#warp .warp-lines');
+  var warpRings = document.querySelector('#warp .warp-rings');
+  var warpFlash = document.getElementById('warp-flash');
+  var transitioning = false;
+
+  function flashImpact() {
+    gsap.fromTo(warpFlash, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'power1.out' });
+  }
+  /* clear every property GSAP may have touched so the home screen is
+     fully visible again on the way back */
+  function resetScreens() {
+    gsap.set('#home .course-card', { clearProps: 'all' });
+    gsap.set('#home .bar, #home .home-body, #home .home-foot', { clearProps: 'all' });
+    gsap.set(home, { clearProps: 'opacity,scale' });
+    gsap.set(course, { clearProps: 'opacity,scale,rotation' });
+  }
+
+  function beginWarp() {
+    warp.classList.remove('is-hidden');
+    gsap.set(warp, { opacity: 0 });
+    gsap.set(warpLines, { scale: .25, opacity: 0, rotation: 0 });
+    gsap.set(warpRings, { scale: .2, opacity: 0 });
+    gsap.set(warpFlash, { opacity: 0 });
+  }
+
+  function goToCourse(courseId, cardEl) {
+    if (transitioning) return;
+    transitioning = true;
+    renderCourse(courseId);
+
+    gsap.set(course, { scale: 1.12, opacity: 0 });
+    course.classList.remove('is-hidden');
+    beginWarp();
+
+    var tl = gsap.timeline({ onComplete: function () { transitioning = false; resetScreens(); } });
+    if (cardEl) tl.to(cardEl, { scale: 1.35, opacity: 0, duration: .45, ease: 'power2.in' }, 0);
+    tl.to('#home .home-body, #home .home-foot', { opacity: 0, scale: .96, duration: .4, ease: 'power2.in' }, 0)
+      .to('#home .bar', { opacity: 0, y: -22, duration: .35, ease: 'power2.in' }, 0)
+      .to(warp, { opacity: 1, duration: .2 }, .24)
+      .to(warpLines, { scale: 2.2, opacity: 1, rotation: 130, duration: .55, ease: 'power2.in' }, .24)
+      .to(warpRings, { scale: 1.9, opacity: 1, duration: .5, ease: 'power2.in' }, .28)
+      .call(flashImpact, null, .6)
+      .add(function () { home.classList.add('is-hidden'); }, .62)
+      .to(warp, { opacity: 0, duration: .2 }, .64)
+      .add(function () { warp.classList.add('is-hidden'); }, .86)
+      .to(course, { scale: 1, opacity: 1, duration: .55, ease: 'power3.out' }, .66);
+  }
+
+  function goHome() {
+    if (transitioning) return;
+    transitioning = true;
+    closeKeyboard();
+
+    // home is display:none while on the course screen - clear GSAP props,
+    // prime it invisible, then reveal it before animating back in
+    resetScreens();
+    gsap.set(home, { opacity: 0 });
+    home.classList.remove('is-hidden');
+    beginWarp();
+
+    var tl = gsap.timeline({ onComplete: function () {
+      transitioning = false;
+      resetScreens();
+    }});
+    tl.to(course, { scale: 1.1, opacity: 0, duration: .4, ease: 'power2.in' }, 0)
+      .to(warp, { opacity: 1, duration: .2 }, .28)
+      .to(warpLines, { scale: 2.2, opacity: 1, rotation: 0, duration: .5, ease: 'power2.in' }, .28)
+      .to(warpRings, { scale: 1.9, opacity: 1, duration: .45, ease: 'power2.in' }, .32)
+      .call(flashImpact, null, .56)
+      .add(function () { course.classList.add('is-hidden'); }, .58)
+      .to(warp, { opacity: 0, duration: .2 }, .62)
+      .add(function () { warp.classList.add('is-hidden'); }, .84)
+      .to(home, { opacity: 1, duration: .5, ease: 'power3.out' }, .64);
+  }
+
+  /* ------------------------------------------------------------ events */
+  document.getElementById('course-options').addEventListener('click', function (e) {
+    var card = e.target.closest('.course-card');
+    if (!card) return;
+    goToCourse(card.getAttribute('data-course'), card);
   });
 
-  /* Kiosk Edge refuses window.close() on a window it did not open, so the page
-     flags its own title; tools/kiosk-watch.ps1 (started by run.bat) watches for
-     that flag and ends the kiosk process. Both routes are tried. */
+  document.getElementById('course-back').addEventListener('click', goHome);
+
+  courseWall.addEventListener('click', function (e) {
+    var c = e.target.closest('.name-card');
+    if (!c) return;
+    openDetail(c.getAttribute('data-person'));
+  });
+
+  /* --------------------------------------------------------- kiosk exit */
   function closeKiosk() {
     var panel = document.getElementById('exit-panel');
     if (panel) panel.classList.add('is-on');
-
-    /* the flag is what run.bat's watcher reads; window.close() covers the
-       case where Edge treats the kiosk window as script-owned */
     document.title = 'KIOSK_EXIT';
     try { window.open('', '_self'); window.close(); } catch (err) { /* ignored */ }
-
     setTimeout(function () {
       if (window.closed === true) return;
       var hint = document.getElementById('kiosk-hint');
@@ -467,94 +519,36 @@
       }
     }, 900);
   }
-
   function cancelExit() {
     var panel = document.getElementById('exit-panel');
     if (panel) panel.classList.remove('is-on');
     document.title = 'Alumni — AFCSC Jaji';
   }
-  var exBack = document.getElementById('exit-back');
-  if (exBack) exBack.addEventListener('click', cancelExit);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cancelExit(); });
-
-  var ck = document.getElementById('close-app');
-  if (ck) ck.addEventListener('click', function (e) { e.stopPropagation(); closeKiosk(); });
+  document.getElementById('close-app').addEventListener('click', function (e) { e.stopPropagation(); closeKiosk(); });
+  document.getElementById('exit-back').addEventListener('click', cancelExit);
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!profile.classList.contains('is-hidden')) profile.classList.add('is-hidden');
-      else if (!gallery.classList.contains('is-hidden')) closeGallery();
-      else if (!nav.classList.contains('is-hidden')) closeNav();
+      if (!keyboard.classList.contains('is-hidden')) closeKeyboard();
+      else if (!detail.classList.contains('is-hidden')) closeDetail();
+      else if (!course.classList.contains('is-hidden')) goHome();
+      else cancelExit();
     }
-    if (e.key === 'ArrowRight') setActive(index + 1);
-    if (e.key === 'ArrowLeft') setActive(index - 1);
   });
 
-  /* -------------------------------------------------------------------- boot */
-  if (/[?&]test=flag/.test(location.search)) {
-    setTimeout(function () { document.title = 'KIOSK_EXIT'; }, 800);
-  }
-
-  if (/[?&]test=close/.test(location.search)) {
-    setTimeout(function () {
-      document.getElementById('close-app').click();
-      setTimeout(function () {
-        document.documentElement.setAttribute('data-close', document.title);
-      }, 250);
-    }, 400);
-  }
-
-  if (/[?&]test=navhover/.test(location.search)) {
-    setTimeout(function () {
-      document.getElementById('nav-open').click();
-      setTimeout(function () {
-        var it = document.querySelectorAll('.nav-item')[3];
-        it.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
-        document.documentElement.setAttribute('data-navhover', document.getElementById('nav-photo-cap').textContent);
-      }, 600);
-    }, 300);
-  }
-
-  if (/[?&]test=nav/.test(location.search)) {
-    setTimeout(function () {
-      try {
-        document.getElementById('nav-open').click();
-        setTimeout(function () {
-          document.documentElement.setAttribute('data-nav', document.getElementById('nav').className);
-        }, 700);
-      } catch (err) {
-        document.documentElement.setAttribute('data-nav', 'THREW ' + err.message);
-      }
-    }, 400);
-  }
-
-  var snap = /[?&]snap=([a-z0-9]+)/.exec(location.search);
-  if (snap) {
+  /* ----------------------------------------------------------- snap flags */
+  if (SNAP) {
+    var m = /[?&]snap=([a-z0-9]+)/.exec(location.search);
+    var v = m ? m[1] : '';
     var st = document.createElement('style');
     st.textContent = '*{transition:none !important;animation:none !important}';
     document.head.appendChild(st);
-    var v = snap[1];
-    if (/^panel[0-4]$/.test(v)) {
-      setActive(parseInt(v.slice(5), 10), true);
-      gsap.set('.ghost-year, .p-kicker, .p-text, .p-mile div, .fcard, .acard', { opacity: 1, y: 0, x: 0 });
-      gsap.set('.p-title span.w > span', { yPercent: 0 });
-    } else if (v === 'nav') {
-      setActive(0, true);
-      nav.classList.remove('is-hidden');
-      nav.classList.add('is-static');
-    } else if (v === 'gallery' || v === 'best') {
-      setActive(0, true);
-      openGallery(v === 'best' ? { best: true, title: 'Best participants' } : { course: 'all', title: 'Alumni' });
-      gallery.classList.add('is-static');
-    } else if (v === 'profile') {
-      setActive(0, true);
-      openProfile('b01');
-      profile.classList.add('is-static');
-    }
-    applyFilter();
+    if (v === 'sc') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); }
+    else if (v === 'jc') { renderCourse('jc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); }
+    else if (v === 'detail') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); openDetail(PEOPLE[0].id); }
+    else if (v === 'kb') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); openKeyboard(); }
     return;
   }
 
-  setActive(0, SNAP);
-  applyFilter();
+  initHome();
 })();
