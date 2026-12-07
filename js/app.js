@@ -1,6 +1,6 @@
 /* =========================================================================
    ALUMNI — AFCSC Jaji · Department of Air Warfare.
-   Home (two course options) -> warp transition -> course wall -> detail.
+   Home -> course book or global directory -> profile.
    Plain JS + bundled GSAP. CSS keyframes handle the looping ambience
    (Ken Burns, grain); GSAP drives the choreographed sequences.
    ========================================================================= */
@@ -9,9 +9,10 @@
 
   /* ------------------------------------------------------------- stage fit */
   var stage = document.getElementById('stage');
+  var stageScale = 1;
   function fit() {
-    var s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
-    stage.style.transform = 'translate(-50%, -50%) scale(' + s + ')';
+    stageScale = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    stage.style.transform = 'translate(-50%, -50%) scale(' + stageScale + ')';
   }
   window.addEventListener('resize', fit); fit();
 
@@ -113,6 +114,7 @@
   /* ------------------------------------------------------------ home init */
   var home = document.getElementById('home');
   var course = document.getElementById('course');
+  var searchScreen = document.getElementById('search-screen');
   var detail = document.getElementById('detail');
   var warp = document.getElementById('warp');
 
@@ -160,24 +162,26 @@
   var courseTitle = document.getElementById('course-title');
   var courseCount = document.getElementById('course-count');
   var courseBgImg = document.getElementById('course-bg-img');
-  var courseScroll = document.getElementById('course-scroll');
-  var searchInput = document.getElementById('search');
+  var pageCurtain = document.getElementById('page-curtain');
+  var pagePrev = document.getElementById('page-prev');
+  var pageNext = document.getElementById('page-next');
+  var bookProgress = document.getElementById('book-progress');
   var rankNav = document.getElementById('rank-nav');
+  var directorySearch = document.getElementById('directory-search');
+  var searchResultCount = document.getElementById('search-result-count');
+  var searchResultMeta = document.getElementById('search-result-meta');
+  var searchResults = document.getElementById('search-results');
+  var searchLoadMore = document.getElementById('search-load-more');
   var currentCourse = 'sc';
   var currentGroups = [];
-
-  function buildGroups(courseId) {
-    var list = PEOPLE.filter(function (p) { return p.course === courseId; });
-    var order = RANK_ORDER[courseId] || [];
-    var byRank = {}, groups = [], seen = {};
-    list.forEach(function (p) { (byRank[p.rank] = byRank[p.rank] || []).push(p); });
-    order.forEach(function (r) {
-      if (byRank[r]) { groups.push({ rank: r, list: byRank[r] }); seen[r] = true; }
-    });
-    Object.keys(byRank).forEach(function (r) { if (!seen[r]) groups.push({ rank: r, list: byRank[r] }); });
-    groups.forEach(function (g) { g.list.sort(function (a, b) { return surnameKey(a.name).localeCompare(surnameKey(b.name)); }); });
-    return { list: list, groups: groups };
-  }
+  var pageGroups = [];
+  var activePageIndex = 0;
+  var activeSpreadIndex = 0;
+  var activeNavId = '';
+  var pageTurning = false;
+  var pageTurnTimeline = null;
+  var searchQuery = '';
+  var CARDS_PER_LEAF = 8;
 
   function cardHTML(p) {
     return '<button class="name-card" data-person="' + p.id + '" data-name="' + p.name + '">' +
@@ -189,12 +193,45 @@
       '</button>';
   }
 
-  function groupId(rank) { return 'rank-' + rank.replace(/[^a-z0-9]+/gi, '-').toLowerCase(); }
+  function groupId(cohort) { return 'cohort-' + cohort.replace(/[^a-z0-9]+/gi, '-').toLowerCase(); }
+
+  function cohortSortNumber(cohort) {
+    var match = /\bcourse\s+(\d+)\b/i.exec(cohort);
+    return match ? parseInt(match[1], 10) : Number.MAX_SAFE_INTEGER;
+  }
+
+  function cohortNavLabel(cohort) {
+    return cohort.replace(/^Command\s*&\s*Staff\s+Course/i, 'CSC')
+      .replace(/^Senior\s+Course/i, 'SC');
+  }
+
+  function buildGroups(courseId) {
+    var list = PEOPLE.filter(function (p) { return p.course === courseId; });
+    var byCohort = {};
+    list.forEach(function (p) {
+      var cohort = (p.cohort || '').trim() || 'Unassigned cohort';
+      (byCohort[cohort] = byCohort[cohort] || []).push(p);
+    });
+    var groups = Object.keys(byCohort).map(function (cohort) {
+      var members = byCohort[cohort];
+      members.sort(function (a, b) { return surnameKey(a.name).localeCompare(surnameKey(b.name)); });
+      return { cohort: cohort, list: members };
+    });
+    groups.sort(function (a, b) {
+      var numberDiff = cohortSortNumber(a.cohort) - cohortSortNumber(b.cohort);
+      return numberDiff || a.cohort.localeCompare(b.cohort);
+    });
+    return { list: list, groups: groups };
+  }
 
   function renderCourse(courseId) {
+    cancelPageTurn();
     currentCourse = courseId;
     var data = buildGroups(courseId);
     currentGroups = data.groups;
+    pageGroups = currentGroups.slice();
+    activePageIndex = 0;
+    activeSpreadIndex = 0;
     var title = courseId === 'sc' ? 'Senior Course' : 'Junior Course';
     courseTitle.textContent = title;
     courseCount.textContent = data.list.length ? (data.list.length + ' names') : '';
@@ -215,90 +252,182 @@
         '</div>';
       var cb = document.getElementById('ce-back');
       if (cb) cb.onclick = goHome;
-      renderRankNav([]);
-      searchInput.value = '';
-      courseScroll.scrollTop = 0;
+      renderRankNav();
+      updatePageControls();
       return;
     }
 
     course.classList.remove('course--empty');
-    courseWall.innerHTML = data.groups.map(function (g, gi) {
-      return '<section class="rank-group" id="' + groupId(g.rank) + '" style="animation-delay:' + (gi * 0.06) + 's">' +
-        '<header class="rank-head">' +
-          '<span class="rank-badge">' + (g.list[0].rankImg
-            ? '<img src="' + g.list[0].rankImg + '" alt="">'
-            : '<span class="mono">' + monoText(g.rank) + '</span>') + '</span>' +
-          '<h2 class="rank-title">' + (RANK_LABEL[g.rank] || g.rank) + '</h2>' +
-          '<span class="rank-rule"></span>' +
-          '<span class="rank-count">' + g.list.length + '</span>' +
-        '</header>' +
-        '<div class="rank-grid">' + g.list.map(cardHTML).join('') + '</div>' +
-      '</section>';
-    }).join('');
-
-    renderRankNav(data.groups);
-    searchInput.value = '';
-    courseScroll.scrollTop = 0;
-    applyFilter('');
+    renderRankNav();
+    renderCurrentPage();
   }
 
-  function renderRankNav(groups) {
-    rankNav.style.display = groups.length ? '' : 'none';
-    rankNav.innerHTML = groups.map(function (g) {
-      return '<button class="rank-nav-btn" data-target="' + groupId(g.rank) + '">' +
-        (g.list[0].rankImg
-          ? '<img src="' + g.list[0].rankImg + '" alt="">'
-          : '<span class="mono">' + monoText(g.rank) + '</span>') +
-        '<span class="rn-label"><span class="rn-name">' + (RANK_ABBR[g.rank] || g.rank.toUpperCase()) + '</span>' +
-        '<span class="rn-count">' + g.list.length + ' names</span></span>' +
+  function renderRankNav() {
+    rankNav.style.display = currentGroups.length ? '' : 'none';
+    rankNav.scrollLeft = 0;
+    activeNavId = '';
+    rankNav.innerHTML = currentGroups.map(function (g) {
+      return '<button class="rank-nav-btn" data-target="' + groupId(g.cohort) + '">' +
+        '<span class="rn-name">' + cohortNavLabel(g.cohort) + '</span>' +
+        '<span class="rn-count"></span>' +
       '</button>';
     }).join('');
   }
 
-  function applyFilter(q) {
-    q = (q || '').trim().toLowerCase();
-    var groups = courseWall.querySelectorAll('.rank-group');
-    var total = 0;
-    groups.forEach(function (g) {
-      var shown = 0;
-      g.querySelectorAll('.name-card').forEach(function (c) {
-        var name = (c.getAttribute('data-name') || '').toLowerCase();
-        var ok = !q || name.indexOf(q) !== -1;
-        c.style.display = ok ? '' : 'none';
-        if (ok) shown++;
-      });
-      g.style.display = shown ? '' : 'none';
-      total += shown;
-    });
-    var all = PEOPLE.filter(function (p) { return p.course === currentCourse; }).length;
-    courseCount.textContent = q ? (total + ' of ' + all + ' match') : (total + ' names');
+  function renderCurrentPage() {
+    var group = pageGroups[activePageIndex];
+    if (!group) {
+      courseWall.innerHTML = '<div class="book-empty"><span>NO MATCHING COHORTS</span><p>Try another name.</p></div>';
+      bookProgress.textContent = 'NO PAGES';
+      updateRankNav();
+      updatePageControls();
+      return;
+    }
+
+    var cohortIndex = currentGroups.findIndex(function (item) { return item.cohort === group.cohort; });
+    var spreadCount = Math.max(1, Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)));
+    activeSpreadIndex = Math.min(activeSpreadIndex, spreadCount - 1);
+    var spreadStart = activeSpreadIndex * CARDS_PER_LEAF * 2;
+    var spread = group.list.slice(spreadStart, spreadStart + CARDS_PER_LEAF * 2);
+    var leftPage = spread.slice(0, CARDS_PER_LEAF);
+    var rightPage = spread.slice(CARDS_PER_LEAF);
+    courseWall.innerHTML =
+      '<section class="cohort-group" id="' + groupId(group.cohort) + '">' +
+        '<header class="cohort-head">' +
+          '<span class="cohort-index">COHORT ' + (cohortIndex + 1 < 10 ? '0' : '') + (cohortIndex + 1) + '</span>' +
+          '<h2 class="cohort-title">' + group.cohort + '</h2>' +
+          '<span class="rank-rule"></span>' +
+          '<span class="rank-count">' + group.list.length + '</span>' +
+        '</header>' +
+        '<div class="cohort-pages">' +
+          '<div class="cohort-leaf cohort-leaf--left"><div class="cohort-grid">' + leftPage.map(cardHTML).join('') + '</div></div>' +
+          '<div class="cohort-leaf cohort-leaf--right"><div class="cohort-grid">' + rightPage.map(cardHTML).join('') + '</div></div>' +
+        '</div>' +
+      '</section>';
+    bookProgress.textContent = 'COHORT ' + (cohortIndex + 1) + ' · PAGE ' +
+      (activeSpreadIndex + 1) + ' / ' + spreadCount;
+    updateRankNav();
+    updatePageControls();
   }
 
-  /* --------------------------------------------------- rank nav navigation */
+  function updateRankNav() {
+    var activeGroup = pageGroups[activePageIndex];
+    var activeId = activeGroup ? groupId(activeGroup.cohort) : '';
+    rankNav.querySelectorAll('.rank-nav-btn').forEach(function (button) {
+      var cohort = currentGroups.find(function (group) {
+        return groupId(group.cohort) === button.getAttribute('data-target');
+      });
+      var matches = cohort && pageGroups.find(function (group) { return group.cohort === cohort.cohort; });
+      var count = matches ? matches.list.length : 0;
+      button.disabled = count === 0;
+      button.classList.toggle('is-on', button.getAttribute('data-target') === activeId);
+      button.querySelector('.rn-count').textContent = count + (count === 1 ? ' name' : ' names');
+    });
+    if (activeId && activeId !== activeNavId) {
+      var activeButton = rankNav.querySelector('[data-target="' + activeId + '"]');
+      if (activeButton) {
+        var navRect = rankNav.getBoundingClientRect();
+        var buttonRect = activeButton.getBoundingClientRect();
+        if (buttonRect.left < navRect.left || buttonRect.right > navRect.right) {
+          rankNav.scrollTo({
+            left: rankNav.scrollLeft + (buttonRect.left - navRect.left - 14) / stageScale,
+            behavior: 'smooth'
+          });
+        }
+      }
+    }
+    activeNavId = activeId;
+  }
+
+  function updatePageControls() {
+    var group = pageGroups[activePageIndex];
+    var spreadCount = group ? Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)) : 0;
+    pagePrev.disabled = !group || (activePageIndex === 0 && activeSpreadIndex === 0) || pageTurning;
+    pageNext.disabled = !group ||
+      (activePageIndex === pageGroups.length - 1 && activeSpreadIndex >= spreadCount - 1) || pageTurning;
+  }
+
+  function cancelPageTurn() {
+    if (!pageTurning) return;
+    if (pageTurnTimeline) pageTurnTimeline.kill();
+    pageTurnTimeline = null;
+    gsap.set(pageCurtain, { display: 'none', rotationY: 0, opacity: 1 });
+    pageTurning = false;
+    updatePageControls();
+  }
+
+  function turnToPage(index, spreadIndex) {
+    var group = pageGroups[index];
+    if (!group) return;
+    spreadIndex = Math.max(0, Math.min(spreadIndex || 0,
+      Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)) - 1));
+    if (pageTurning || (index === activePageIndex && spreadIndex === activeSpreadIndex)) return;
+    var direction = index > activePageIndex ||
+      (index === activePageIndex && spreadIndex > activeSpreadIndex) ? 1 : -1;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      activePageIndex = index;
+      activeSpreadIndex = spreadIndex;
+      renderCurrentPage();
+      return;
+    }
+    pageTurning = true;
+    updatePageControls();
+    gsap.set(pageCurtain, {
+      display: 'block',
+      opacity: 1,
+      rotationY: 0,
+      transformOrigin: direction > 0 ? 'left center' : 'right center'
+    });
+    pageTurnTimeline = gsap.timeline({
+      onComplete: function () {
+        gsap.set(pageCurtain, { display: 'none', rotationY: 0 });
+        pageTurning = false;
+        pageTurnTimeline = null;
+        updatePageControls();
+      }
+    }).to(pageCurtain, {
+      rotationY: direction > 0 ? -180 : 180,
+      duration: .78,
+      ease: 'power2.inOut'
+    }, 0).call(function () {
+      activePageIndex = index;
+      activeSpreadIndex = spreadIndex;
+      renderCurrentPage();
+    }, null, .38);
+  }
+
+  function turnToPreviousPage() {
+    if (activeSpreadIndex > 0) {
+      turnToPage(activePageIndex, activeSpreadIndex - 1);
+    } else if (activePageIndex > 0) {
+      var previousGroup = pageGroups[activePageIndex - 1];
+      var lastSpread = Math.ceil(previousGroup.list.length / (CARDS_PER_LEAF * 2)) - 1;
+      turnToPage(activePageIndex - 1, lastSpread);
+    }
+  }
+
+  function turnToNextPage() {
+    var group = pageGroups[activePageIndex];
+    if (!group) return;
+    var spreadCount = Math.ceil(group.list.length / (CARDS_PER_LEAF * 2));
+    if (activeSpreadIndex < spreadCount - 1) {
+      turnToPage(activePageIndex, activeSpreadIndex + 1);
+    } else {
+      turnToPage(activePageIndex + 1, 0);
+    }
+  }
+
+  /* ------------------------------------------------------- book navigation */
   rankNav.addEventListener('click', function (e) {
     var b = e.target.closest('.rank-nav-btn');
-    if (!b) return;
-    var target = document.getElementById(b.getAttribute('data-target'));
-    if (target) {
-      var top = target.offsetTop - courseScroll.offsetTop - 8;
-      courseScroll.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
-    }
+    if (!b || b.disabled) return;
+    var cohortId = b.getAttribute('data-target');
+    var index = pageGroups.findIndex(function (group) { return groupId(group.cohort) === cohortId; });
+    turnToPage(index, 0);
   });
 
-  // highlight the rank currently in view
-  function updateNavSpy() {
-    if (course.classList.contains('is-hidden')) return;
-    var pos = courseScroll.scrollTop + 60;
-    var activeId = '';
-    currentGroups.forEach(function (g) {
-      var el = document.getElementById(groupId(g.rank));
-      if (el && (el.offsetTop - courseScroll.offsetTop) <= pos) activeId = groupId(g.rank);
-    });
-    rankNav.querySelectorAll('.rank-nav-btn').forEach(function (b) {
-      b.classList.toggle('is-on', b.getAttribute('data-target') === activeId);
-    });
-  }
-  courseScroll.addEventListener('scroll', updateNavSpy, { passive: true });
+  pagePrev.addEventListener('click', turnToPreviousPage);
+  pageNext.addEventListener('click', turnToNextPage);
 
   /* ------------------------------------------------------------- detail */
   var detailCard = document.getElementById('detail-card');
@@ -351,12 +480,82 @@
   detailScrim.addEventListener('click', closeDetail);
 
   /* ------------------------------------------------- on-screen keyboard */
-  var keyboard = document.getElementById('keyboard');
   var kbRows = document.getElementById('kb-rows');
-  var kbValue = document.getElementById('kb-value');
-  var kbField = keyboard.querySelector('.kb-field');
-  var kbDone = document.getElementById('kb-done');
   var kbQuery = '';
+  var SEARCH_RESULT_LIMIT = 100;
+  var searchDisplayLimit = SEARCH_RESULT_LIMIT;
+
+  function renderSearchResults(query) {
+    var normalized = (query || '').trim().toLowerCase();
+    if (!normalized) {
+      searchResultCount.textContent = 'All courses';
+      searchResultMeta.textContent = 'Start typing to search all alumni.';
+      searchLoadMore.classList.add('is-hidden');
+      searchResults.innerHTML =
+        '<div class="search-empty"><span class="search-empty-mark">AFCSC</span>' +
+          '<b>Your search, across every course</b>' +
+          '<p>Enter a name to see matching alumni, their course, and cohort.</p>' +
+        '</div>';
+      return;
+    }
+
+    var matches = PEOPLE.filter(function (person) {
+      return person.name.toLowerCase().indexOf(normalized) !== -1;
+    }).sort(function (a, b) {
+      return a.name.localeCompare(b.name);
+    });
+    var shown = matches.slice(0, searchDisplayLimit);
+    searchResultCount.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
+    searchResultMeta.textContent = matches.length > shown.length
+      ? 'Showing ' + shown.length + ' of ' + matches.length + ' results. Continue down the list or narrow your search.'
+      : (matches.length ? 'Select a name to view the full alumni profile.' : 'No matches found. Check the spelling or try another name.');
+    searchLoadMore.classList.toggle('is-hidden', matches.length <= shown.length);
+    searchLoadMore.innerHTML = 'Show more results <span>' +
+      Math.min(matches.length - shown.length, SEARCH_RESULT_LIMIT) + ' more</span>';
+
+    if (!matches.length) {
+      searchResults.innerHTML =
+        '<div class="search-empty search-empty--compact"><b>No alumni found</b>' +
+          '<p>Try a different spelling or search for part of the name.</p></div>';
+      return;
+    }
+
+    searchResults.innerHTML = shown.map(function (person) {
+      var courseName = person.course === 'sc' ? 'Senior Course' : 'Junior Course';
+      var cohortName = (person.cohort || '').trim() || 'Cohort not listed';
+      return '<button class="search-result-card" data-person="' + person.id + '">' +
+        '<span class="search-result-insignia">' + (person.rankImg
+          ? '<img src="' + person.rankImg + '" alt="">'
+          : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>' +
+        '<span class="search-result-main"><strong>' + person.name + '</strong>' +
+          '<small>' + person.rank + (person.country !== 'Nigeria' ? ' · ' + person.country : '') + '</small></span>' +
+        '<span class="search-result-course"><b>' + courseName + '</b><span>' + cohortName + '</span></span>' +
+        '<span class="search-result-arrow" aria-hidden="true">→</span>' +
+      '</button>';
+    }).join('');
+  }
+
+  function openSearch() {
+    if (!searchScreen.classList.contains('is-hidden')) return;
+    directorySearch.value = searchQuery;
+    renderSearchResults(searchQuery);
+    searchScreen.classList.remove('is-hidden');
+    searchScreen.setAttribute('aria-hidden', 'false');
+    gsap.fromTo(searchScreen, { opacity: 0 }, {
+      opacity: 1, duration: .28, ease: 'power2.out',
+      onComplete: function () { gsap.set(searchScreen, { clearProps: 'opacity' }); }
+    });
+  }
+
+  function closeSearch() {
+    if (searchScreen.classList.contains('is-hidden')) return;
+    gsap.killTweensOf(searchScreen);
+    gsap.to(searchScreen, { opacity: 0, duration: .22, ease: 'power2.in', onComplete: function () {
+      searchScreen.classList.add('is-hidden');
+      searchScreen.setAttribute('aria-hidden', 'true');
+      gsap.set(searchScreen, { clearProps: 'opacity' });
+    }});
+  }
 
   var KB_LAYOUT = [
     ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
@@ -381,24 +580,10 @@
   buildKeyboard();
 
   function kbSync() {
-    kbValue.textContent = kbQuery;
-    kbField.classList.toggle('is-empty', kbQuery.length === 0);
-    searchInput.value = kbQuery;
-    applyFilter(kbQuery);
-  }
-  function openKeyboard() {
-    keyboard.classList.remove('is-hidden');
-    keyboard.setAttribute('aria-hidden', 'false');
-    kbQuery = searchInput.value || '';
-    kbSync();
-    gsap.fromTo('.kb-panel', { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .35, ease: 'power3.out' });
-  }
-  function closeKeyboard() {
-    if (keyboard.classList.contains('is-hidden')) return;
-    gsap.to('.kb-panel', { y: 40, opacity: 0, duration: .25, ease: 'power2.in', onComplete: function () {
-      keyboard.classList.add('is-hidden');
-      keyboard.setAttribute('aria-hidden', 'true');
-    }});
+    if (searchQuery.toLowerCase() !== kbQuery.toLowerCase()) searchDisplayLimit = SEARCH_RESULT_LIMIT;
+    searchQuery = kbQuery;
+    directorySearch.value = kbQuery;
+    renderSearchResults(kbQuery);
   }
   kbRows.addEventListener('click', function (e) {
     var k = e.target.closest('.kb-key');
@@ -409,9 +594,21 @@
     else if (kbQuery.length < 40) { kbQuery += key; }
     kbSync();
   });
-  kbDone.addEventListener('click', closeKeyboard);
-  document.getElementById('search-open').addEventListener('click', openKeyboard);
-  document.querySelector('.search').addEventListener('click', openKeyboard);
+  document.getElementById('search-open').addEventListener('click', openSearch);
+  document.getElementById('home-search-open').addEventListener('click', openSearch);
+  document.getElementById('search-back').addEventListener('click', closeSearch);
+  document.getElementById('directory-search-clear').addEventListener('click', function () {
+    kbQuery = '';
+    kbSync();
+  });
+  searchResults.addEventListener('click', function (e) {
+    var result = e.target.closest('.search-result-card');
+    if (result) openDetail(result.getAttribute('data-person'));
+  });
+  searchLoadMore.addEventListener('click', function () {
+    searchDisplayLimit += SEARCH_RESULT_LIMIT;
+    renderSearchResults(searchQuery);
+  });
 
   /* ------------------------------------------- warp "suck-in" transition */
   var warpLines = document.querySelector('#warp .warp-lines');
@@ -465,7 +662,7 @@
   function goHome() {
     if (transitioning) return;
     transitioning = true;
-    closeKeyboard();
+    cancelPageTurn();
 
     // home is display:none while on the course screen - clear GSAP props,
     // prime it invisible, then reveal it before animating back in
@@ -529,8 +726,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!keyboard.classList.contains('is-hidden')) closeKeyboard();
-      else if (!detail.classList.contains('is-hidden')) closeDetail();
+      if (!detail.classList.contains('is-hidden')) closeDetail();
+      else if (!searchScreen.classList.contains('is-hidden')) closeSearch();
       else if (!course.classList.contains('is-hidden')) goHome();
       else cancelExit();
     }
@@ -546,7 +743,8 @@
     if (v === 'sc') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); }
     else if (v === 'jc') { renderCourse('jc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); }
     else if (v === 'detail') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); openDetail(PEOPLE[0].id); }
-    else if (v === 'kb') { renderCourse('sc'); course.classList.remove('is-hidden'); home.classList.add('is-hidden'); openKeyboard(); }
+    else if (v === 'search') { openSearch(); }
+    else if (v === 'kb') { openSearch(); }
     return;
   }
 

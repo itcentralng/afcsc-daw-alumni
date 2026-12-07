@@ -1,7 +1,7 @@
 # Alumni — AFCSC Jaji
 
-Hall of Fame kiosk screen for the Department of Air Warfare: the alumni of the
-Junior Course and the Senior Course, travelled as a timeline.
+Hall of Fame kiosk screen for the Department of Air Warfare, featuring the
+Senior Course alumni roll grouped by cohort and a global alumni directory.
 
 ## Run
 - `run.bat` — Edge kiosk, fullscreen.
@@ -9,18 +9,23 @@ Junior Course and the Senior Course, travelled as a timeline.
 - No server, no build, no network. `index.html` also opens in a tab.
 
 ## Structure
-1. **Timeline** — five eras, 1978 → today. Drag, use the arrows, or touch a year on
-   the rail. Each panel brings its own photograph, a giant year, and floating cards.
-2. **Chapters** — the menu overlay: The College, Junior Course, Senior Course,
-   Best participants, Allied officers.
-3. **Roll** — the browsable list, filterable by course, best participants, allied officers.
-4. **Profile** — rank insignia, name, course and year, why they are on the wall,
-   achievements, career milestones.
+1. **Courses** — choose the Senior or Junior Course.
+2. **Cohort book** — one cohort spread is shown at a time, ordered by course
+   number. Alumni cards stack in large single columns on
+   each leaf; larger cohorts continue across multiple spreads. Turn pages with
+   the arrows or jump from the horizontal cohort rail; a metallic gold leaf
+   flips across the spread.
+3. **Alumni directory** — search names across all courses in a dedicated view.
+   The on-screen keyboard and search field share one panel beside a darker,
+   vertical results list; each result identifies the alumnus’s course and cohort.
+4. **Profile** — rank insignia, name, cohort, branch or trade, service number,
+   and service.
 
 ## Data
-`data/alumni.js` — one file, sample content from the client's workbook, clearly
-marked. Every profile renders without a photograph: the rank insignia stands in
-for the portrait, and a typographic plate is used where no insignia was supplied.
+`data/alumni.js` — the alumni dataset. Cohort labels are the grouping source; the
+app does not infer calendar years. Every profile renders without a photograph:
+the rank insignia stands in for the portrait, and a typographic plate is used
+where no insignia was supplied.
 
 ## Dev flags
-`?snap=panel0…panel4 | nav | gallery | best | profile` freezes a state for review.
+`?snap=sc | jc | search | detail | kb` freezes a state for review.
