@@ -39,6 +39,12 @@
   var MONO = {
     'Maj': 'MAJOR', 'Lt Col': 'LT COL', 'Flt Lt': 'FLT LT', 'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
   };
+  var UPDATED_RANK_IMAGES = {
+    'Gp Capt': 'assets/img/ranks/gp-capt.webp',
+    'Wg Cdr': 'assets/img/ranks/wg-cdr.webp',
+    'Sqn Ldr': 'assets/img/ranks/sqn-ldr.webp',
+    'Flt Lt': 'assets/img/ranks/flt-lt.webp'
+  };
   // short initials used on the rank sub-navigation
   var RANK_ABBR = {
     'Gp Capt': 'GP CAPT', 'Wg Cdr': 'WG CDR', 'Lt Col': 'LT COL',
@@ -108,7 +114,7 @@
     var t = name.split(' '); return t[t.length - 1].toLowerCase() + '|' + name.toLowerCase();
   }
   function rankImage(rank, img) {
-    return img || (rank === 'Flt Lt' ? 'assets/img/ranks/flt-lt.png' : '');
+    return UPDATED_RANK_IMAGES[rank] || img || '';
   }
   function rankPlate(rank, img, cls) {
     img = rankImage(rank, img);
