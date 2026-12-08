@@ -223,10 +223,10 @@
   function bestStudentHTML(person, position) {
     if (person.isBestPlaceholder) {
       return '<div class="podium-card podium-card--placeholder podium-card--place-' + position + '">' +
-        '<span class="podium-number">0' + position + '</span>' +
+        '<span class="podium-number">0' + person.bestPosition + '</span>' +
         '<span class="podium-placeholder">Awaiting official results</span>' +
         '<span class="podium-name">Best student pending</span>' +
-        '<span class="podium-rank">Position ' + position + ' reserved</span>' +
+        '<span class="podium-rank">Position ' + person.bestPosition + ' reserved</span>' +
       '</div>';
     }
     var img = rankImage(person.rank, person.rankImg);
@@ -241,7 +241,7 @@
         '</span>'
       : insignia;
     return '<button class="podium-card podium-card--place-' + position + '" data-person="' + person.id + '">' +
-      '<span class="podium-number">0' + position + '</span>' +
+      '<span class="podium-number">0' + person.bestPosition + '</span>' +
       studentVisual +
       '<span class="podium-name">' + person.name + '</span>' +
       '<span class="podium-rank">' + person.rank + '</span>' +
@@ -275,11 +275,13 @@
       var members = byCohort[cohort];
       members.sort(function (a, b) { return surnameKey(a.name).localeCompare(surnameKey(b.name)); });
       var topIds = BEST_STUDENTS[cohort] || [];
+      // Tied places (e.g. joint 1st) are listed per cohort; otherwise 1st, 2nd, 3rd.
+      var places = (typeof BEST_STUDENT_PLACES !== 'undefined' && BEST_STUDENT_PLACES[cohort]) || [1, 2, 3];
       var bestThree = [0, 1, 2].map(function (index) {
         var person = members.find(function (member) { return member.id === topIds[index]; });
         return person
-          ? Object.assign({}, person, { bestPosition: index + 1 })
-          : { isBestPlaceholder: true, bestPosition: index + 1 };
+          ? Object.assign({}, person, { bestPosition: places[index] })
+          : { isBestPlaceholder: true, bestPosition: places[index] };
       });
       bestThree.forEach(function (person) {
         if (!person.isBestPlaceholder) {

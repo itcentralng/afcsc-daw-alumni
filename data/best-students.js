@@ -395,9 +395,9 @@ var BEST_STUDENTS = {
     "p3426"
   ],
   "JC 71": [
+    "p3461",
     "p3464",
-    "p3471",
-    null
+    "p3471"
   ],
   "JC 70": [
     "p3488",
@@ -480,9 +480,9 @@ var BEST_STUDENTS = {
     "p3906"
   ],
   "JC 54": [
+    "p3950",
     "p3939",
-    "p3938",
-    null
+    "p3938"
   ],
   "JC 53": [
     "p3983",
@@ -572,17 +572,17 @@ var BEST_STUDENTS = {
   "JD 36": [
     "p4595",
     "p4619",
-    null
+    "p4600"
   ],
   "JD 35": [
     "p4667",
-    null,
-    null
+    "p4670",
+    "p4642"
   ],
   "JD 34": [
     "p4690",
     "p4694",
-    null
+    "p4696"
   ],
   "JD 33": [
     "p4711",
@@ -591,43 +591,43 @@ var BEST_STUDENTS = {
   ],
   "JD 32": [
     "p4728",
-    null,
-    null
+    "p4727",
+    "p4747"
   ],
   "JD 31": [
     "p4776",
-    null,
-    null
+    "p4766",
+    "p4772"
   ],
   "JD 30": [
     "p4813",
-    null,
-    null
+    "p4808",
+    "p4810"
   ],
   "JD 29": [
     "p4843",
-    null,
-    null
+    "p4826",
+    "p4834"
   ],
   "JD 28": [
     "p4864",
-    null,
-    null
+    "p4875",
+    "p4869"
   ],
   "JD 27": [
     "p4893",
-    null,
-    null
+    "p4900",
+    "p4904"
   ],
   "JD 26": [
     "p4925",
-    null,
-    null
+    "p4928",
+    "p4937"
   ],
   "JD 25": [
     "p4953",
-    null,
-    null
+    "p4957",
+    "p4946"
   ],
   "JD 24": [
     null,
@@ -645,9 +645,9 @@ var BEST_STUDENTS = {
     null
   ],
   "AFJSC 1/86": [
-    null,
-    null,
-    null
+    "p5183",
+    "p5215",
+    "p5126"
   ],
   "JCSC 1/85": [
     null,
@@ -665,9 +665,9 @@ var BEST_STUDENTS = {
     null
   ],
   "JCSC 2/83": [
-    null,
-    null,
-    null
+    "p5239",
+    "p5058",
+    "p5074"
   ],
   "JCSC 1/83": [
     null,
@@ -685,24 +685,24 @@ var BEST_STUDENTS = {
     null
   ],
   "JCSC 1/82": [
-    null,
-    null,
-    null
+    "p5132",
+    "p5322",
+    "p5345"
   ],
   "JCSC 1/81": [
-    null,
-    null,
-    null
+    "p5364",
+    "p5304",
+    "p5081"
   ],
   "JCSC 2/80": [
-    null,
-    null,
-    null
+    "p5088",
+    "p5233",
+    "p5142"
   ],
   "JCSC 1/80": [
-    null,
-    null,
-    null
+    "p5107",
+    "p5231",
+    "p5001"
   ],
   "JCSC 2/79": [
     null,
@@ -713,5 +713,29 @@ var BEST_STUDENTS = {
     null,
     null,
     null
+  ]
+};
+
+// Places for cohorts with tied positions, in the same order as BEST_STUDENTS.
+var BEST_STUDENT_PLACES = {
+  "JC 71": [
+    1,
+    1,
+    2
+  ],
+  "JC 54": [
+    1,
+    1,
+    2
+  ],
+  "SC 42": [
+    1,
+    2,
+    2
+  ],
+  "SC 33": [
+    1,
+    2,
+    2
   ]
 };
