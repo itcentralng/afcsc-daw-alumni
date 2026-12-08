@@ -640,3 +640,9 @@ var BEST_STUDENTS = {
     null
   ]
 };
+
+var BEST_STUDENT_PHOTOS = {
+  "p0028": "assets/img/students/sc47-mi-abdullahi.jpg",
+  "p0667": "assets/img/students/sc47-fn-ezeah.jpg",
+  "p1323": "assets/img/students/sc47-vo-okoro.jpg"
+};

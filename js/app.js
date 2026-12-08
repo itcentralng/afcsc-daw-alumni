@@ -223,11 +223,19 @@
       '</div>';
     }
     var img = rankImage(person.rank, person.rankImg);
+    var portrait = BEST_STUDENT_PHOTOS[person.id];
+    var insignia = '<span class="podium-insignia">' + (img
+      ? '<img src="' + img + '" alt="' + person.rank + '">'
+      : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>';
+    var studentVisual = portrait
+      ? '<span class="podium-person-media">' +
+          '<span class="podium-portrait"><img src="' + portrait + '" alt="Portrait of ' + person.name + '"></span>' +
+          insignia +
+        '</span>'
+      : insignia;
     return '<button class="podium-card podium-card--place-' + position + '" data-person="' + person.id + '">' +
       '<span class="podium-number">0' + position + '</span>' +
-      '<span class="podium-insignia">' + (img
-        ? '<img src="' + img + '" alt="' + person.rank + '">'
-        : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>' +
+      studentVisual +
       '<span class="podium-name">' + person.name + '</span>' +
       '<span class="podium-rank">' + person.rank + '</span>' +
     '</button>';
