@@ -243,14 +243,18 @@
 
   function groupId(cohort) { return 'cohort-' + cohort.replace(/[^a-z0-9]+/gi, '-').toLowerCase(); }
 
+  // Cohorts are tagged by era: Senior SOSC 1-11, CSC 12-25, SC 26+; Junior
+  // JCSC 1/79-1/85 and AFJSC 1/86-2/86 (numbered intake/year), then JD 23-51, JC 52+.
+  // Intake/year tags come first, in date order; numbered tags follow by number.
   function cohortSortNumber(cohort) {
-    var match = /\bcourse\s+(\d+)\b/i.exec(cohort);
+    var term = /(\d+)\s*\/\s*(\d+)\s*$/.exec(cohort);
+    if (term) return -100000 + parseInt(term[2], 10) * 10 + parseInt(term[1], 10);
+    var match = /(\d+)\s*$/.exec(cohort);
     return match ? parseInt(match[1], 10) : Number.MAX_SAFE_INTEGER;
   }
 
   function cohortNavLabel(cohort) {
-    return cohort.replace(/^Command\s*&\s*Staff\s+Course/i, 'CSC')
-      .replace(/^Senior\s+Course/i, 'SC');
+    return cohort;
   }
 
   function buildGroups(courseId) {

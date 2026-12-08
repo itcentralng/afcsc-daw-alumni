@@ -23,7 +23,13 @@ Senior Course alumni roll grouped by cohort and a global alumni directory.
 
 ## Data
 `data/alumni.js` — the alumni dataset. Cohort labels are the grouping source; the
-app does not infer calendar years. Every profile renders without a photograph:
+app does not infer calendar years. Cohorts carry the tag of their era:
+- Senior Course: SOSC 1–11, CSC 12–25, SC 26 onward.
+- Junior Course: JCSC 1/79–1/85 and AFJSC 1/86–2/86 (intake/year), JD 23–51,
+  JC 52 onward.
+
+Intake/year cohorts are listed first, in date order; numbered cohorts follow by
+number. `data/best-students.js` is keyed by the same cohort labels. Every profile renders without a photograph:
 the rank insignia stands in for the portrait, and a typographic plate is used
 where no insignia was supplied.
 
