@@ -28,6 +28,7 @@
     'Wg Cdr': 'Wing Commander',
     'Lt Col': 'Lieutenant Colonel',
     'Sqn Ldr': 'Squadron Leader',
+    'Flt Lt': 'Flight Lieutenant',
     'Maj': 'Major',
     'Lt Cdr': 'Lieutenant Commander',
     'Capt': 'Captain',
@@ -36,17 +37,17 @@
     'Civilian': 'Civilian'
   };
   var MONO = {
-    'Maj': 'MAJOR', 'Lt Col': 'LT COL', 'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
+    'Maj': 'MAJOR', 'Lt Col': 'LT COL', 'Flt Lt': 'FLT LT', 'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
   };
   // short initials used on the rank sub-navigation
   var RANK_ABBR = {
     'Gp Capt': 'GP CAPT', 'Wg Cdr': 'WG CDR', 'Lt Col': 'LT COL',
-    'Sqn Ldr': 'SQN LDR', 'Maj': 'MAJ', 'Lt Cdr': 'LT CDR', 'Capt': 'CAPT',
+    'Sqn Ldr': 'SQN LDR', 'Maj': 'MAJ', 'Lt Cdr': 'LT CDR', 'Capt': 'CAPT', 'Flt Lt': 'FLT LT',
     'Mr': 'MR', 'Mrs': 'MRS', 'Civilian': 'CIV'
   };
   var RANK_ORDER = {
-    sc: ['Gp Capt', 'Wg Cdr', 'Lt Col', 'Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Mr', 'Mrs', 'Civilian'],
-    jc: ['Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Mr', 'Mrs', 'Civilian']
+    sc: ['Gp Capt', 'Wg Cdr', 'Lt Col', 'Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Civilian'],
+    jc: ['Sqn Ldr', 'Maj', 'Lt Cdr', 'Capt', 'Flt Lt', 'Civilian']
   };
   var AFS_LABEL = {
     'NAF': 'Nigerian Air Force', 'NN': 'Nigerian Navy', 'GAF': 'Ghana Armed Forces',
@@ -106,7 +107,11 @@
   function surnameKey(name) {
     var t = name.split(' '); return t[t.length - 1].toLowerCase() + '|' + name.toLowerCase();
   }
+  function rankImage(rank, img) {
+    return img || (rank === 'Flt Lt' ? 'assets/img/ranks/flt-lt.png' : '');
+  }
   function rankPlate(rank, img, cls) {
+    img = rankImage(rank, img);
     if (img) return '<div class="' + (cls || '') + '"><img src="' + img + '" alt="' + rank + '"></div>';
     return '<div class="' + (cls || '') + '"><span class="mono">' + monoText(rank) + '</span></div>';
   }
@@ -176,21 +181,43 @@
   var currentGroups = [];
   var pageGroups = [];
   var activePageIndex = 0;
-  var activeSpreadIndex = 0;
   var activeNavId = '';
   var pageTurning = false;
   var pageTurnTimeline = null;
   var searchQuery = '';
-  var CARDS_PER_LEAF = 8;
+  var cohortSearchQuery = '';
 
   function cardHTML(p) {
-    return '<button class="name-card" data-person="' + p.id + '" data-name="' + p.name + '">' +
-      '<span class="nc-img">' + (p.rankImg
-        ? '<img src="' + p.rankImg + '" alt="' + p.rank + '">'
+    var img = rankImage(p.rank, p.rankImg);
+    var bestClass = p.bestPosition ? ' name-card--best' : '';
+    var bestLabel = p.bestPosition ? '<span class="nc-best">BEST ' + p.bestPosition + '</span>' : '';
+    return '<button class="name-card' + bestClass + '" data-person="' + p.id + '" data-name="' + p.name + '">' +
+      '<span class="nc-img">' + (img
+        ? '<img src="' + img + '" alt="' + p.rank + '">'
         : '<span class="mono">' + monoText(p.rank) + '</span>') + '</span>' +
-      '<span class="nc-body"><span class="nc-name">' + p.name + '</span>' +
+      '<span class="nc-body">' + bestLabel + '<span class="nc-name">' + p.name + '</span>' +
       '<span class="nc-sub">' + p.rank + (p.country !== 'Nigeria' ? ' · ' + p.country : '') + '</span></span>' +
       '</button>';
+  }
+
+  function bestStudentHTML(person, position) {
+    if (person.isBestPlaceholder) {
+      return '<div class="podium-card podium-card--placeholder podium-card--place-' + position + '">' +
+        '<span class="podium-number">0' + position + '</span>' +
+        '<span class="podium-placeholder">Awaiting official results</span>' +
+        '<span class="podium-name">Best student pending</span>' +
+        '<span class="podium-rank">Position ' + position + ' reserved</span>' +
+      '</div>';
+    }
+    var img = rankImage(person.rank, person.rankImg);
+    return '<button class="podium-card podium-card--place-' + position + '" data-person="' + person.id + '">' +
+      '<span class="podium-number">0' + position + '</span>' +
+      '<span class="podium-insignia">' + (img
+        ? '<img src="' + img + '" alt="' + person.rank + '">'
+        : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>' +
+      '<span class="podium-name">' + person.name + '</span>' +
+      '<span class="podium-rank">' + person.rank + '</span>' +
+    '</button>';
   }
 
   function groupId(cohort) { return 'cohort-' + cohort.replace(/[^a-z0-9]+/gi, '-').toLowerCase(); }
@@ -215,7 +242,20 @@
     var groups = Object.keys(byCohort).map(function (cohort) {
       var members = byCohort[cohort];
       members.sort(function (a, b) { return surnameKey(a.name).localeCompare(surnameKey(b.name)); });
-      return { cohort: cohort, list: members };
+      var topIds = BEST_STUDENTS[cohort] || [];
+      var bestThree = [0, 1, 2].map(function (index) {
+        var person = members.find(function (member) { return member.id === topIds[index]; });
+        return person
+          ? Object.assign({}, person, { bestPosition: index + 1 })
+          : { isBestPlaceholder: true, bestPosition: index + 1 };
+      });
+      bestThree.forEach(function (person) {
+        if (!person.isBestPlaceholder) {
+          var member = members.find(function (candidate) { return candidate.id === person.id; });
+          if (member) member.bestPosition = person.bestPosition;
+        }
+      });
+      return { cohort: cohort, list: members, bestThree: bestThree };
     });
     groups.sort(function (a, b) {
       var numberDiff = cohortSortNumber(a.cohort) - cohortSortNumber(b.cohort);
@@ -231,7 +271,7 @@
     currentGroups = data.groups;
     pageGroups = currentGroups.slice();
     activePageIndex = 0;
-    activeSpreadIndex = 0;
+    cohortSearchQuery = '';
     var title = courseId === 'sc' ? 'Senior Course' : 'Junior Course';
     courseTitle.textContent = title;
     courseCount.textContent = data.list.length ? (data.list.length + ' names') : '';
@@ -285,12 +325,6 @@
     }
 
     var cohortIndex = currentGroups.findIndex(function (item) { return item.cohort === group.cohort; });
-    var spreadCount = Math.max(1, Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)));
-    activeSpreadIndex = Math.min(activeSpreadIndex, spreadCount - 1);
-    var spreadStart = activeSpreadIndex * CARDS_PER_LEAF * 2;
-    var spread = group.list.slice(spreadStart, spreadStart + CARDS_PER_LEAF * 2);
-    var leftPage = spread.slice(0, CARDS_PER_LEAF);
-    var rightPage = spread.slice(CARDS_PER_LEAF);
     courseWall.innerHTML =
       '<section class="cohort-group" id="' + groupId(group.cohort) + '">' +
         '<header class="cohort-head">' +
@@ -300,14 +334,55 @@
           '<span class="rank-count">' + group.list.length + '</span>' +
         '</header>' +
         '<div class="cohort-pages">' +
-          '<div class="cohort-leaf cohort-leaf--left"><div class="cohort-grid">' + leftPage.map(cardHTML).join('') + '</div></div>' +
-          '<div class="cohort-leaf cohort-leaf--right"><div class="cohort-grid">' + rightPage.map(cardHTML).join('') + '</div></div>' +
+          '<section class="cohort-leaf cohort-leaf--left featured-panel" aria-label="Top three students">' +
+            '<div class="featured-heading"><span>COHORT HONOURS</span><b>Top three students</b></div>' +
+            '<div class="podium-grid">' +
+              '<div class="podium-place podium-place--first">' + bestStudentHTML(group.bestThree[0], 1) + '</div>' +
+              '<div class="podium-runners">' +
+                '<div class="podium-place">' + bestStudentHTML(group.bestThree[1], 2) + '</div>' +
+                '<div class="podium-place">' + bestStudentHTML(group.bestThree[2], 3) + '</div>' +
+              '</div>' +
+            '</div>' +
+          '</section>' +
+          '<section class="cohort-leaf cohort-leaf--right cohort-directory" aria-label="Complete cohort roll">' +
+            '<div class="cohort-directory-head">' +
+              '<div class="cohort-directory-title"><span>COMPLETE COHORT ROLL</span><b id="cohort-result-count"></b></div>' +
+              '<div class="cohort-search-field">' +
+                '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>' +
+                '<input id="cohort-search" type="text" placeholder="Search this cohort…" autocomplete="off" spellcheck="false" readonly aria-label="Search this cohort">' +
+                '<button type="button" data-cohort-key="__clear">Clear</button>' +
+              '</div>' +
+              '<div class="keyboard cohort-keyboard"><div class="kb-rows cohort-kb-rows">' + keyboardMarkup('cohort-kb-key') + '</div></div>' +
+            '</div>' +
+            '<div class="cohort-roster" id="cohort-roster" aria-live="polite"></div>' +
+          '</section>' +
         '</div>' +
       '</section>';
-    bookProgress.textContent = 'COHORT ' + (cohortIndex + 1) + ' · PAGE ' +
-      (activeSpreadIndex + 1) + ' / ' + spreadCount;
+    var cohortSearchInput = document.getElementById('cohort-search');
+    var cohortDirectory = courseWall.querySelector('.cohort-directory');
+    cohortSearchInput.addEventListener('focus', function () { cohortDirectory.classList.add('is-search-focused'); });
+    cohortSearchInput.addEventListener('blur', function () { cohortDirectory.classList.remove('is-search-focused'); });
+    bookProgress.textContent = 'COHORT ' + (cohortIndex + 1) + ' / ' + currentGroups.length;
+    renderCohortRoster(group);
     updateRankNav();
     updatePageControls();
+  }
+
+  function renderCohortRoster(group) {
+    var query = cohortSearchQuery.trim().toLowerCase();
+    var matches = group.list.filter(function (person) {
+      return person.name.toLowerCase().indexOf(query) !== -1;
+    });
+    var input = document.getElementById('cohort-search');
+    var count = document.getElementById('cohort-result-count');
+    var roster = document.getElementById('cohort-roster');
+    input.value = cohortSearchQuery;
+    count.textContent = query
+      ? matches.length + (matches.length === 1 ? ' MATCH' : ' MATCHES')
+      : group.list.length + (group.list.length === 1 ? ' NAME' : ' NAMES');
+    roster.innerHTML = matches.length
+      ? matches.map(cardHTML).join('')
+      : '<div class="cohort-roster-empty">No names match. Try another spelling.</div>';
   }
 
   function updateRankNav() {
@@ -341,10 +416,8 @@
 
   function updatePageControls() {
     var group = pageGroups[activePageIndex];
-    var spreadCount = group ? Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)) : 0;
-    pagePrev.disabled = !group || (activePageIndex === 0 && activeSpreadIndex === 0) || pageTurning;
-    pageNext.disabled = !group ||
-      (activePageIndex === pageGroups.length - 1 && activeSpreadIndex >= spreadCount - 1) || pageTurning;
+    pagePrev.disabled = !group || activePageIndex === 0 || pageTurning;
+    pageNext.disabled = !group || activePageIndex === pageGroups.length - 1 || pageTurning;
   }
 
   function cancelPageTurn() {
@@ -356,17 +429,14 @@
     updatePageControls();
   }
 
-  function turnToPage(index, spreadIndex) {
+  function turnToPage(index) {
     var group = pageGroups[index];
     if (!group) return;
-    spreadIndex = Math.max(0, Math.min(spreadIndex || 0,
-      Math.ceil(group.list.length / (CARDS_PER_LEAF * 2)) - 1));
-    if (pageTurning || (index === activePageIndex && spreadIndex === activeSpreadIndex)) return;
-    var direction = index > activePageIndex ||
-      (index === activePageIndex && spreadIndex > activeSpreadIndex) ? 1 : -1;
+    if (pageTurning || index === activePageIndex) return;
+    var direction = index > activePageIndex ? 1 : -1;
     if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       activePageIndex = index;
-      activeSpreadIndex = spreadIndex;
+      cohortSearchQuery = '';
       renderCurrentPage();
       return;
     }
@@ -391,30 +461,17 @@
       ease: 'power2.inOut'
     }, 0).call(function () {
       activePageIndex = index;
-      activeSpreadIndex = spreadIndex;
+      cohortSearchQuery = '';
       renderCurrentPage();
     }, null, .38);
   }
 
   function turnToPreviousPage() {
-    if (activeSpreadIndex > 0) {
-      turnToPage(activePageIndex, activeSpreadIndex - 1);
-    } else if (activePageIndex > 0) {
-      var previousGroup = pageGroups[activePageIndex - 1];
-      var lastSpread = Math.ceil(previousGroup.list.length / (CARDS_PER_LEAF * 2)) - 1;
-      turnToPage(activePageIndex - 1, lastSpread);
-    }
+    if (activePageIndex > 0) turnToPage(activePageIndex - 1);
   }
 
   function turnToNextPage() {
-    var group = pageGroups[activePageIndex];
-    if (!group) return;
-    var spreadCount = Math.ceil(group.list.length / (CARDS_PER_LEAF * 2));
-    if (activeSpreadIndex < spreadCount - 1) {
-      turnToPage(activePageIndex, activeSpreadIndex + 1);
-    } else {
-      turnToPage(activePageIndex + 1, 0);
-    }
+    if (activePageIndex < pageGroups.length - 1) turnToPage(activePageIndex + 1);
   }
 
   /* ------------------------------------------------------- book navigation */
@@ -435,11 +492,12 @@
 
   function openDetail(id) {
     var p = byId[id]; if (!p) return;
+    var img = rankImage(p.rank, p.rankImg);
     detailCard.innerHTML =
       '<button class="detail-close" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
       '<div class="detail-left">' +
-        '<div class="detail-plate">' + (p.rankImg
-          ? '<img src="' + p.rankImg + '" alt="">'
+        '<div class="detail-plate">' + (img
+          ? '<img src="' + img + '" alt="">'
           : '<span class="mono">' + monoText(p.rank) + '</span>') + '</div>' +
         '<div class="detail-rank-type">' + p.rank + ' — rank insignia</div>' +
       '</div>' +
@@ -523,9 +581,10 @@
     searchResults.innerHTML = shown.map(function (person) {
       var courseName = person.course === 'sc' ? 'Senior Course' : 'Junior Course';
       var cohortName = (person.cohort || '').trim() || 'Cohort not listed';
+      var img = rankImage(person.rank, person.rankImg);
       return '<button class="search-result-card" data-person="' + person.id + '">' +
-        '<span class="search-result-insignia">' + (person.rankImg
-          ? '<img src="' + person.rankImg + '" alt="">'
+        '<span class="search-result-insignia">' + (img
+          ? '<img src="' + img + '" alt="">'
           : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>' +
         '<span class="search-result-main"><strong>' + person.name + '</strong>' +
           '<small>' + person.rank + (person.country !== 'Nigeria' ? ' · ' + person.country : '') + '</small></span>' +
@@ -562,21 +621,22 @@
     ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L'],
     ['Z', 'X', 'C', 'V', 'B', 'N', 'M']
   ];
-  function buildKeyboard() {
+  function keyboardMarkup(extraClass) {
     var html = KB_LAYOUT.map(function (row) {
       return '<div class="kb-row">' + row.map(function (k) {
-        return '<button class="kb-key" data-key="' + k + '">' + k + '</button>';
+        return '<button class="kb-key ' + (extraClass || '') + '" data-key="' + k + '">' + k + '</button>';
       }).join('') + '</div>';
     }).join('');
     html += '<div class="kb-row">' +
-      '<button class="kb-key kb-key--wide" data-key="__clear">Clear</button>' +
-      '<button class="kb-key kb-key--space" data-key=" ">Space</button>' +
-      '<button class="kb-key kb-key--wide kb-key--icon" data-key="__back" aria-label="Backspace">' +
+      '<button class="kb-key kb-key--wide ' + (extraClass || '') + '" data-key="__clear">Clear</button>' +
+      '<button class="kb-key kb-key--space ' + (extraClass || '') + '" data-key=" ">Space</button>' +
+      '<button class="kb-key kb-key--wide kb-key--icon ' + (extraClass || '') + '" data-key="__back" aria-label="Backspace">' +
         '<svg viewBox="0 0 24 24"><path d="M9 5h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6-7 6-7z"/><path d="m12 9 6 6M18 9l-6 6"/></svg>' +
       '</button>' +
     '</div>';
-    kbRows.innerHTML = html;
+    return html;
   }
+  function buildKeyboard() { kbRows.innerHTML = keyboardMarkup(); }
   buildKeyboard();
 
   function kbSync() {
@@ -696,9 +756,20 @@
   document.getElementById('course-back').addEventListener('click', goHome);
 
   courseWall.addEventListener('click', function (e) {
-    var c = e.target.closest('.name-card');
-    if (!c) return;
-    openDetail(c.getAttribute('data-person'));
+    var clear = e.target.closest('[data-cohort-key="__clear"]');
+    var key = e.target.closest('.cohort-kb-key');
+    if (clear || key) {
+      if (clear || key.getAttribute('data-key') === '__clear') cohortSearchQuery = '';
+      else if (key.getAttribute('data-key') === '__back') cohortSearchQuery = cohortSearchQuery.slice(0, -1);
+      else if (cohortSearchQuery.length < 40) cohortSearchQuery += key.getAttribute('data-key');
+      renderCohortRoster(pageGroups[activePageIndex]);
+      return;
+    }
+    var c = e.target.closest('.name-card, .podium-card[data-person]');
+    if (c) openDetail(c.getAttribute('data-person'));
+  });
+  courseWall.addEventListener('mousedown', function (e) {
+    if (e.target.closest('.cohort-kb-key, [data-cohort-key="__clear"]')) e.preventDefault();
   });
 
   /* --------------------------------------------------------- kiosk exit */
@@ -707,14 +778,6 @@
     if (panel) panel.classList.add('is-on');
     document.title = 'KIOSK_EXIT';
     try { window.open('', '_self'); window.close(); } catch (err) { /* ignored */ }
-    setTimeout(function () {
-      if (window.closed === true) return;
-      var hint = document.getElementById('kiosk-hint');
-      if (hint) {
-        gsap.fromTo(hint, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: .3 });
-        gsap.to(hint, { opacity: 0, duration: .4, delay: 7 });
-      }
-    }, 900);
   }
   function cancelExit() {
     var panel = document.getElementById('exit-panel');
