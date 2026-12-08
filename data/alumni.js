@@ -14427,7 +14427,7 @@ const ALUMNI =
                    {
                        "id":  "p1201",
                        "rank":  "Sqn Ldr",
-                       "name":  "OO Obasai",
+                       "name":  "OO Obasa",
                        "course":  "sc",
                        "cohort":  "Senior Course 35",
                        "svc":  "NAF/2509",
@@ -18039,7 +18039,7 @@ const ALUMNI =
                    {
                        "id":  "p1502",
                        "rank":  "Sqn Ldr",
-                       "name":  "PB Phillips",
+                       "name":  "PB Philips",
                        "course":  "sc",
                        "cohort":  "Senior Course 28",
                        "svc":  "NAF/2238",
@@ -51969,7 +51969,7 @@ const ALUMNI =
                    {
                        "id":  "p4069",
                        "rank":  "Flt Lt",
-                       "name":  "K Aneke",
+                       "name":  "SK Aneke",
                        "course":  "jc",
                        "cohort":  "JC 51",
                        "svc":  "NAF/2182",
