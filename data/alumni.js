@@ -23956,19 +23956,7 @@ const ALUMNI =
                        "grade":  "HC",
                        "position":  "61st"
                    }
-,
-                   {
-                       "id":  "p1988",
-                       "rank":  "Flt Lt",
-                       "name":  "FU Ogueri-Onyeukwu",
-                       "course":  "jc",
-                       "cohort":  "JC 100",
-                       "svc":  "NAF/4409F",
-                       "afs":  "Med",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p1989",

@@ -200,14 +200,21 @@
   var searchQuery = '';
   var cohortSearchQuery = '';
 
+  function photoFor(id) {
+    return (typeof STUDENT_PHOTOS !== 'undefined' && STUDENT_PHOTOS[id]) || '';
+  }
+
   function cardHTML(p) {
     var img = rankImage(p.rank, p.rankImg);
+    var photo = photoFor(p.id);
     var bestClass = p.bestPosition ? ' name-card--best' : '';
     var bestLabel = p.bestPosition ? '<span class="nc-best">BEST ' + p.bestPosition + '</span>' : '';
     return '<button class="name-card' + bestClass + '" data-person="' + p.id + '" data-name="' + p.name + '">' +
-      '<span class="nc-img">' + (img
-        ? '<img src="' + img + '" alt="' + p.rank + '">'
-        : '<span class="mono">' + monoText(p.rank) + '</span>') + '</span>' +
+      (photo
+        ? '<span class="nc-img nc-img--photo"><img src="' + photo + '" alt="Portrait of ' + p.name + '" loading="lazy"></span>'
+        : '<span class="nc-img">' + (img
+          ? '<img src="' + img + '" alt="' + p.rank + '">'
+          : '<span class="mono">' + monoText(p.rank) + '</span>') + '</span>') +
       '<span class="nc-body">' + bestLabel + '<span class="nc-name">' + p.name + '</span>' +
       '<span class="nc-sub">' + p.rank + (p.country !== 'Nigeria' ? ' · ' + p.country : '') + '</span></span>' +
       '</button>';
@@ -223,7 +230,7 @@
       '</div>';
     }
     var img = rankImage(person.rank, person.rankImg);
-    var portrait = BEST_STUDENT_PHOTOS[person.id];
+    var portrait = photoFor(person.id);
     var insignia = '<span class="podium-insignia">' + (img
       ? '<img src="' + img + '" alt="' + person.rank + '">'
       : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>';
@@ -521,13 +528,19 @@
   function openDetail(id) {
     var p = byId[id]; if (!p) return;
     var img = rankImage(p.rank, p.rankImg);
+    var photo = photoFor(p.id);
+    var insigniaPlate = img
+      ? '<img src="' + img + '" alt="">'
+      : '<span class="mono">' + monoText(p.rank) + '</span>';
     detailCard.innerHTML =
       '<button class="detail-close" id="detail-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>' +
       '<div class="detail-left">' +
-        '<div class="detail-plate">' + (img
-          ? '<img src="' + img + '" alt="">'
-          : '<span class="mono">' + monoText(p.rank) + '</span>') + '</div>' +
-        '<div class="detail-rank-type">' + p.rank + ' — rank insignia</div>' +
+        (photo
+          ? '<div class="detail-portrait"><img src="' + photo + '" alt="Portrait of ' + p.name + '"></div>' +
+            '<div class="detail-portrait-rank">' + (img ? '<img src="' + img + '" alt="">' : '') +
+              '<span>' + p.rank + '</span></div>'
+          : '<div class="detail-plate">' + insigniaPlate + '</div>' +
+            '<div class="detail-rank-type">' + p.rank + ' — rank insignia</div>') +
       '</div>' +
       '<div class="detail-right">' +
         '<div class="detail-kicker">' + (p.course === 'sc' ? 'Senior Course' : 'Junior Course') + '</div>' +
@@ -610,10 +623,13 @@
       var courseName = person.course === 'sc' ? 'Senior Course' : 'Junior Course';
       var cohortName = (person.cohort || '').trim() || 'Cohort not listed';
       var img = rankImage(person.rank, person.rankImg);
+      var photo = photoFor(person.id);
       return '<button class="search-result-card" data-person="' + person.id + '">' +
-        '<span class="search-result-insignia">' + (img
-          ? '<img src="' + img + '" alt="">'
-          : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>' +
+        (photo
+          ? '<span class="search-result-insignia search-result-insignia--photo"><img src="' + photo + '" alt="" loading="lazy"></span>'
+          : '<span class="search-result-insignia">' + (img
+            ? '<img src="' + img + '" alt="">'
+            : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>') +
         '<span class="search-result-main"><strong>' + person.name + '</strong>' +
           '<small>' + person.rank + (person.country !== 'Nigeria' ? ' · ' + person.country : '') + '</small></span>' +
         '<span class="search-result-course"><b>' + courseName + '</b><span>' + cohortName + '</span></span>' +

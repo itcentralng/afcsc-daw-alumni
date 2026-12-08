@@ -251,7 +251,7 @@ var BEST_STUDENTS = {
   ],
   "JC 100": [
     "p2013",
-    "p1988",
+    "p1985",
     "p1997"
   ],
   "JC 99": [
@@ -714,10 +714,4 @@ var BEST_STUDENTS = {
     null,
     null
   ]
-};
-
-var BEST_STUDENT_PHOTOS = {
-  "p0028": "assets/img/students/sc47-mi-abdullahi.jpg",
-  "p0667": "assets/img/students/sc47-fn-ezeah.jpg",
-  "p1323": "assets/img/students/sc47-vo-okoro.jpg"
 };
