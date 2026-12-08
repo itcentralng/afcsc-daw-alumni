@@ -1,5 +1,5 @@
 /* =========================================================================
-   ALUMNI — AFCSC Jaji · Department of Air Warfare
+   SK Aneke Hall of Fame · Department of Air Warfare
    Navy, gold, a touch of red. Cinematic kiosk: Ken Burns, impact frames
    and a warp "suck-in" transition between screens.
    ========================================================================= */
@@ -52,6 +52,7 @@ input { font: inherit; color: inherit; }
   padding: 0 62px; gap: 30px;
 }
 .brand { display: flex; align-items: center; gap: 16px; }
+.brand-logos { display: flex; align-items: center; gap: 6px; }
 .brand-mark { width: 34px; height: 46px; object-fit: contain; mix-blend-mode: screen; opacity: .9; }
 .brand-top {
   font-family: var(--f-ui); font-size: 9.5px; font-weight: 500;
@@ -157,11 +158,16 @@ input { font: inherit; color: inherit; }
   text-align: center; padding: 90px 90px 60px;
 }
 .home-kicker {
+  position: relative; display: flex; flex-direction: column; align-items: center; gap: 7px;
   font-family: var(--f-ui); font-size: 13px; font-weight: 600;
   letter-spacing: .46em; text-transform: uppercase; color: var(--gold);
-  display: flex; align-items: center; gap: 20px;
 }
-.home-kicker::before, .home-kicker::after { content: ""; width: 56px; height: 1px; background: var(--gold); }
+.home-kicker::before, .home-kicker::after {
+  content: ""; position: absolute; top: 7px; width: 56px; height: 1px; background: var(--gold);
+}
+.home-kicker::before { right: calc(100% + 20px); }
+.home-kicker::after { left: calc(100% + 20px); }
+.home-kicker-department { font-size: 9px; letter-spacing: .32em; color: rgba(241,234,216,.58); }
 .home-title {
   font-family: var(--f-display); font-weight: 700; font-size: 84px;
   letter-spacing: .02em; color: var(--ivory); margin-top: 26px; line-height: 1.02;
@@ -251,6 +257,11 @@ input { font: inherit; color: inherit; }
 
 .bar--course { padding: 0 56px; }
 .course-head { text-align: center; }
+.course-head .brand-name { margin-top: 5px; }
+.course-department {
+  margin-top: 6px; font-family: var(--f-ui); font-size: 9px; font-weight: 500;
+  letter-spacing: .24em; text-transform: uppercase; color: rgba(241,234,216,.58);
+}
 .course-tools { display: flex; align-items: center; gap: 18px; }
 
 .course-count {
@@ -324,9 +335,11 @@ input { font: inherit; color: inherit; }
 }
 .search-page-intro { flex: 0 0 auto; }
 .search-kicker {
+  display: flex; flex-direction: column; gap: 5px;
   font-family: var(--f-ui); font-size: 10px; font-weight: 600;
   letter-spacing: .24em; text-transform: uppercase; color: var(--gold);
 }
+.search-kicker-department { font-size: 8px; letter-spacing: .2em; color: rgba(241,234,216,.58); }
 .search-page-intro h1 {
   margin-top: 10px; font-family: var(--f-display); font-size: 38px;
   letter-spacing: .03em; color: var(--ivory);
@@ -688,7 +701,8 @@ input { font: inherit; color: inherit; }
   background: radial-gradient(circle, rgba(198,166,100,.12), transparent 70%);
   animation: ce-pulse 4.5s ease-in-out infinite;
 }
-.ce-mark img { width: 78px; height: auto; mix-blend-mode: screen; }
+.ce-logos { display: flex; align-items: center; gap: 4px; }
+.ce-mark img { width: 46px; height: auto; mix-blend-mode: screen; }
 @keyframes ce-pulse {
   0%, 100% { box-shadow: 0 0 0 0 rgba(198,166,100,0); }
   50% { box-shadow: 0 0 60px 6px rgba(198,166,100,.18); }

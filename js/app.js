@@ -1,5 +1,5 @@
 /* =========================================================================
-   ALUMNI — AFCSC Jaji · Department of Air Warfare.
+   SK Aneke Hall of Fame · Department of Air Warfare.
    Home -> course book or global directory -> profile.
    Plain JS + bundled GSAP. CSS keyframes handle the looping ambience
    (Ken Burns, grain); GSAP drives the choreographed sequences.
@@ -295,7 +295,10 @@
       courseWall.innerHTML =
         '<div class="course-empty">' +
           '<div class="ce-mark">' +
-            '<img src="assets/img/logos/afcsc.png" alt="">' +
+            '<div class="ce-logos">' +
+              '<img src="assets/img/logos/afcsc.png" alt="AFCSC logo">' +
+              '<img src="assets/img/logos/naf.png" alt="Nigerian Air Force logo">' +
+            '</div>' +
           '</div>' +
           '<h2 class="ce-title">The Junior Course roll is on its way</h2>' +
           '<p class="ce-text">Names for the Junior Course are still being compiled by the ' +
@@ -795,7 +798,7 @@
   function cancelExit() {
     var panel = document.getElementById('exit-panel');
     if (panel) panel.classList.remove('is-on');
-    document.title = 'Alumni — AFCSC Jaji';
+    document.title = 'SK Aneke Hall of Fame — Alumni';
   }
   document.getElementById('close-app').addEventListener('click', function (e) { e.stopPropagation(); closeKiosk(); });
   document.getElementById('exit-back').addEventListener('click', cancelExit);
