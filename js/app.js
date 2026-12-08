@@ -136,8 +136,15 @@
     document.querySelector('[data-count="jc"]').textContent = jc.length
       ? (jc.length + ' on the wall')
       : 'Roll coming soon';
-    renderBadges('sc', sc);
-    renderBadges('jc', jc);
+    // Keep rank badges available, but show the Nigerian Air Force crest on the course cards for now.
+    // renderBadges('sc', sc);
+    // renderBadges('jc', jc);
+    renderCourseLogo('sc');
+    renderCourseLogo('jc');
+  }
+  function renderCourseLogo(courseId) {
+    var el = document.querySelector('[data-badges="' + courseId + '"]');
+    el.innerHTML = '<img class="course-service-logo" src="assets/img/logos/naf.png" alt="Nigerian Air Force logo">';
   }
   function renderBadges(courseId, list) {
     var el = document.querySelector('[data-badges="' + courseId + '"]');
@@ -288,7 +295,7 @@
       courseWall.innerHTML =
         '<div class="course-empty">' +
           '<div class="ce-mark">' +
-            '<img src="assets/img/logos/afcsc.jpg" alt="">' +
+            '<img src="assets/img/logos/afcsc.png" alt="">' +
           '</div>' +
           '<h2 class="ce-title">The Junior Course roll is on its way</h2>' +
           '<p class="ce-text">Names for the Junior Course are still being compiled by the ' +
