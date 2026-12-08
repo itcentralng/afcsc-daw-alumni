@@ -7494,7 +7494,7 @@ const ALUMNI =
                        "name":  "AC Ekpe",
                        "course":  "sc",
                        "cohort":  "Senior Course 29",
-                       "svc":  "NAF/2238",
+                       "svc":  "NAF/2338",
                        "afs":  "Med",
                        "service":  "Air Force",
                        "country":  "Nigeria",
