@@ -245,214 +245,214 @@ var BEST_STUDENTS = {
     null
   ],
   "JC 101": [
-    null,
-    null,
-    null
+    "p1943",
+    "p1939",
+    "p1953"
   ],
   "JC 100": [
-    null,
-    null,
-    null
+    "p2013",
+    "p1988",
+    "p1997"
   ],
   "JC 99": [
-    null,
-    null,
-    null
+    "p2134",
+    "p2069",
+    "p2057"
   ],
   "JC 98": [
-    null,
-    null,
-    null
+    "p2197",
+    "p2180",
+    "p2242"
   ],
   "JC 97": [
-    null,
-    null,
-    null
+    "p2270",
+    "p2257",
+    "p2339"
   ],
   "JC 96": [
-    null,
-    null,
-    null
+    "p2411",
+    "p2425",
+    "p2449"
   ],
   "JC 95": [
-    null,
-    null,
-    null
+    "p2488",
+    "p2529",
+    "p2527"
   ],
   "JC 94": [
-    null,
-    null,
-    null
+    "p2585",
+    "p2637",
+    "p2593"
   ],
   "JC 93": [
-    null,
-    null,
-    null
+    "p2670",
+    "p2708",
+    "p2667"
   ],
   "JC 92": [
-    null,
-    null,
-    null
+    "p2763",
+    "p2791",
+    "p2731"
   ],
   "JC 91": [
-    null,
-    null,
-    null
+    "p2819",
+    "p2837",
+    "p2843"
   ],
   "JC 90": [
-    null,
-    null,
-    null
+    "p2854",
+    "p2867",
+    "p2859"
   ],
   "JC 89": [
-    null,
-    null,
-    null
+    "p2920",
+    "p2919",
+    "p2931"
   ],
   "JC 88": [
-    null,
-    null,
-    null
+    "p2938",
+    "p2958",
+    "p2946"
   ],
   "JC 87": [
-    null,
-    null,
-    null
+    "p2976",
+    "p2989",
+    "p2993"
   ],
   "JC 86": [
-    null,
-    null,
-    null
+    "p3034",
+    "p3019",
+    "p3018"
   ],
   "JC 85": [
-    null,
+    "p3066",
     null,
     null
   ],
   "JC 84": [
-    null,
+    "p3078",
     null,
     null
   ],
   "JC 83": [
-    null,
+    "p3113",
     null,
     null
   ],
   "JC 82": [
-    null,
-    null,
-    null
+    "p3133",
+    "p3146",
+    "p3150"
   ],
   "JC 81": [
-    null,
-    null,
-    null
+    "p3187",
+    "p3185",
+    "p3179"
   ],
   "JC 80": [
     "p3194",
-    null,
-    null
+    "p3217",
+    "p3209"
   ],
   "JC 79": [
-    null,
-    null,
-    null
+    "p3226",
+    "p3224",
+    "p3231"
   ],
   "JC 78": [
-    null,
+    "p3259",
     null,
     null
   ],
   "JC 77": [
-    null,
-    null,
-    null
+    "p3301",
+    "p3302",
+    "p3291"
   ],
   "JC 76": [
-    null,
-    null,
-    null
+    "p3321",
+    "p3315",
+    "p3317"
   ],
   "JC 75": [
-    null,
-    null,
-    null
+    "p3346",
+    "p3358",
+    "p3349"
   ],
   "JC 74": [
     null,
-    null,
-    null
+    "p3374",
+    "p3386"
   ],
   "JC 73": [
-    null,
-    null,
-    null
+    "p3403",
+    "p3409",
+    "p3397"
   ],
   "JC 72": [
-    null,
-    null,
-    null
+    "p3438",
+    "p3439",
+    "p3426"
   ],
   "JC 71": [
-    null,
-    null,
+    "p3464",
+    "p3471",
     null
   ],
   "JC 70": [
-    null,
-    null,
-    null
+    "p3488",
+    "p3487",
+    "p3500"
   ],
   "JC 69": [
-    null,
-    null,
-    null
+    "p3518",
+    "p3526",
+    "p3530"
   ],
   "JC 68": [
-    null,
-    null,
-    null
+    "p3565",
+    "p3551",
+    "p3538"
   ],
   "JC 67": [
-    null,
-    null,
-    null
+    "p3573",
+    "p3594",
+    "p3596"
   ],
   "JC 66": [
-    null,
-    null,
-    null
+    "p3614",
+    "p3611",
+    "p3604"
   ],
   "JC 65": [
-    null,
+    "p3629",
     null,
     null
   ],
   "JC 64": [
-    null,
+    "p3650",
     null,
     null
   ],
   "JC 63": [
-    null,
-    null,
-    null
+    "p3682",
+    "p3683",
+    "p3678"
   ],
   "JC 62": [
-    null,
-    null,
-    null
+    "p3716",
+    "p3720",
+    "p3709"
   ],
   "JC 61": [
-    null,
+    "p3735",
     null,
     null
   ],
   "JC 60": [
-    null,
-    null,
-    null
+    "p3741",
+    "p3751",
+    "p3748"
   ],
   "JC 59": [
     null,
@@ -460,172 +460,172 @@ var BEST_STUDENTS = {
     null
   ],
   "JC 58": [
-    null,
+    "p3820",
     null,
     null
   ],
   "JC 57": [
-    null,
-    null,
-    null
+    "p3862",
+    "p3852",
+    "p3866"
   ],
   "JC 56": [
-    null,
-    null,
-    null
+    "p3876",
+    "p3880",
+    "p3885"
   ],
   "JC 55": [
-    null,
-    null,
-    null
+    "p3902",
+    "p3920",
+    "p3906"
   ],
   "JC 54": [
-    null,
-    null,
+    "p3939",
+    "p3938",
     null
   ],
   "JC 53": [
-    null,
-    null,
-    null
+    "p3983",
+    "p3974",
+    "p3957"
   ],
   "JC 52": [
-    null,
-    null,
-    null
+    "p4016",
+    "p4023",
+    "p4020"
   ],
   "JD 51": [
-    null,
-    null,
-    null
+    "p4074",
+    "p4054",
+    "p4087"
   ],
   "JD 50": [
-    null,
-    null,
-    null
+    "p4128",
+    "p4119",
+    "p4124"
   ],
   "JD 49": [
-    null,
+    "p4152",
     null,
     null
   ],
   "JD 48": [
-    null,
-    null,
-    null
+    "p4224",
+    "p4206",
+    "p4216"
   ],
   "JD 47": [
-    null,
-    null,
-    null
+    "p4233",
+    "p4258",
+    "p4242"
   ],
   "JD 46": [
-    null,
-    null,
-    null
+    "p4292",
+    "p4276",
+    "p4274"
   ],
   "JD 45": [
-    null,
-    null,
-    null
+    "p4305",
+    "p4322",
+    "p4324"
   ],
   "JD 44": [
-    null,
-    null,
-    null
+    "p4337",
+    "p4345",
+    "p4354"
   ],
   "JD 43": [
-    null,
-    null,
-    null
+    "p4366",
+    "p4385",
+    "p4383"
   ],
   "JD 42": [
-    null,
-    null,
-    null
+    "p4401",
+    "p4399",
+    "p4405"
   ],
   "JD 41": [
-    null,
-    null,
-    null
+    "p4430",
+    "p4432",
+    "p4435"
   ],
   "JD 40": [
-    null,
-    null,
-    null
+    "p4462",
+    "p4479",
+    "p4458"
   ],
   "JD 39": [
-    null,
-    null,
-    null
+    "p4505",
+    "p4491",
+    "p4516"
   ],
   "JD 38": [
-    null,
-    null,
-    null
+    "p4551",
+    "p4529",
+    "p4531"
   ],
   "JD 37": [
-    null,
-    null,
-    null
+    "p4587",
+    "p4568",
+    "p4561"
   ],
   "JD 36": [
-    null,
-    null,
+    "p4595",
+    "p4619",
     null
   ],
   "JD 35": [
-    null,
+    "p4667",
     null,
     null
   ],
   "JD 34": [
-    null,
-    null,
+    "p4690",
+    "p4694",
     null
   ],
   "JD 33": [
-    null,
+    "p4711",
     null,
     null
   ],
   "JD 32": [
-    null,
+    "p4728",
     null,
     null
   ],
   "JD 31": [
-    null,
+    "p4776",
     null,
     null
   ],
   "JD 30": [
-    null,
+    "p4813",
     null,
     null
   ],
   "JD 29": [
-    null,
+    "p4843",
     null,
     null
   ],
   "JD 28": [
-    null,
+    "p4864",
     null,
     null
   ],
   "JD 27": [
-    null,
+    "p4893",
     null,
     null
   ],
   "JD 26": [
-    null,
+    "p4925",
     null,
     null
   ],
   "JD 25": [
-    null,
+    "p4953",
     null,
     null
   ],

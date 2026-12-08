@@ -26667,19 +26667,7 @@ const ALUMNI =
                        "grade":  "C+",
                        "position":  "2nd"
                    }
-,
-                   {
-                       "id":  "p2181",
-                       "rank":  "Flt Lt",
-                       "name":  "IG Chukwu",
-                       "course":  "jc",
-                       "cohort":  "JC 98",
-                       "svc":  "NAF/4221",
-                       "afs":  "ICT",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p2182",
@@ -32360,7 +32348,7 @@ const ALUMNI =
                        "cohort":  "JC 94",
                        "svc":  "DIA/S09/479",
                        "afs":  "Int",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -38424,19 +38412,7 @@ const ALUMNI =
                        "position":  "2nd",
                        "remarks":  "Allied Student"
                    }
-,
-                   {
-                       "id":  "p3020",
-                       "rank":  "Flt Lt",
-                       "name":  "HE Amedzo",
-                       "course":  "jc",
-                       "cohort":  "JC 86",
-                       "svc":  "GH/3764F",
-                       "afs":  "Admin",
-                       "service":  "Air Force",
-                       "country":  "Ghana",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p3021",
@@ -41086,19 +41062,7 @@ const ALUMNI =
                        "service":  "Air Force",
                        "country":  "Nigeria"
                    }
-,
-                   {
-                       "id":  "p3218",
-                       "rank":  "Flt Lt",
-                       "name":  "SI Tahir",
-                       "course":  "jc",
-                       "cohort":  "JC 80",
-                       "svc":  "NAF/3042",
-                       "afs":  "Edn",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p3219",
@@ -42623,19 +42587,7 @@ const ALUMNI =
                        "service":  "Air Force",
                        "country":  "Nigeria"
                    }
-,
-                   {
-                       "id":  "p3345",
-                       "rank":  "Flt Lt",
-                       "name":  "MK Mokelu",
-                       "course":  "jc",
-                       "cohort":  "JC 75",
-                       "svc":  "NAF/2927",
-                       "afs":  "Air Provost",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p3346",
@@ -42643,7 +42595,7 @@ const ALUMNI =
                        "name":  "MK Mokelu",
                        "course":  "jc",
                        "cohort":  "JC 75",
-                       "svc":  "NAF/297",
+                       "svc":  "NAF/2927",
                        "afs":  "Air Provost",
                        "service":  "Air Force",
                        "country":  "Nigeria"
@@ -46060,19 +46012,7 @@ const ALUMNI =
                        "service":  "Air Force",
                        "country":  "Nigeria"
                    }
-,
-                   {
-                       "id":  "p3630",
-                       "rank":  "Flt Lt",
-                       "name":  "AA Komolafe",
-                       "course":  "jc",
-                       "cohort":  "JC 65",
-                       "svc":  "NAF/586",
-                       "afs":  "Plt",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p3631",
@@ -47856,7 +47796,7 @@ const ALUMNI =
                        "cohort":  "JC 59",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "remarks":  "Benin Rep"
                    }
@@ -50140,26 +50080,14 @@ const ALUMNI =
                        "name":  "GI JIBIA",
                        "course":  "jc",
                        "cohort":  "JC 54",
-                       "svc":  "NAF/ 2322",
+                       "svc":  "NAF/2322",
                        "afs":  "PILOT",
                        "service":  "Air Force",
                        "country":  "Nigeria",
                        "grade":  "C+",
                        "position":  "4th"
                    }
-,
-                   {
-                       "id":  "p3940",
-                       "rank":  "Flt Lt",
-                       "name":  "GI Jibia",
-                       "course":  "jc",
-                       "cohort":  "JC 54",
-                       "svc":  "NAF/2322",
-                       "afs":  "Plt",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p3941",
@@ -52686,26 +52614,14 @@ const ALUMNI =
                        "name":  "FC UWAKARA",
                        "course":  "jc",
                        "cohort":  "JD 50",
-                       "svc":  "NAF/22",
+                       "svc":  "NAF/2248",
                        "afs":  "EE",
                        "service":  "Air Force",
                        "country":  "Nigeria",
                        "grade":  "C+",
                        "position":  "1st"
                    }
-,
-                   {
-                       "id":  "p4120",
-                       "rank":  "Flt Lt",
-                       "name":  "FC Uwakara",
-                       "course":  "jc",
-                       "cohort":  "JD 50",
-                       "svc":  "NAF2248",
-                       "afs":  "EE",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p4121",
@@ -54973,19 +54889,7 @@ const ALUMNI =
                        "service":  "Air Force",
                        "country":  "Ghana"
                    }
-,
-                   {
-                       "id":  "p4293",
-                       "rank":  "Flt Lt",
-                       "name":  "RY Cole",
-                       "course":  "jc",
-                       "cohort":  "JD 46",
-                       "svc":  "GAF/2595",
-                       "afs":  "Plt",
-                       "service":  "Air Force",
-                       "country":  "Ghana",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p4294",
@@ -57953,19 +57857,7 @@ const ALUMNI =
                        "service":  "Air Force",
                        "country":  "Nigeria"
                    }
-,
-                   {
-                       "id":  "p4532",
-                       "rank":  "Flt Lt",
-                       "name":  "DB Akinwusi",
-                       "course":  "jc",
-                       "cohort":  "JD 38",
-                       "svc":  "NAF/1682",
-                       "afs":  "Met",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p4533",
@@ -58331,20 +58223,7 @@ const ALUMNI =
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
-,
-                   {
-                       "id":  "p4562",
-                       "rank":  "Sqn Ldr",
-                       "name":  "AO Osanyinbi",
-                       "course":  "jc",
-                       "cohort":  "JD 37",
-                       "svc":  "NAF/1682",
-                       "afs":  "Plt",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "rankImg":  "assets/img/ranks/sqn-ldr.png",
-                       "remarks":  "C+"
-                   }
+
 ,
                    {
                        "id":  "p4563",
@@ -60766,7 +60645,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Int",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60778,7 +60657,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60790,7 +60669,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60802,7 +60681,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Regt",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60814,7 +60693,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60826,7 +60705,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60838,7 +60717,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Int",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60850,7 +60729,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60862,7 +60741,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60874,7 +60753,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60886,7 +60765,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Sup",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60898,7 +60777,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Education",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60910,7 +60789,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60922,7 +60801,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60934,7 +60813,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Med",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60946,7 +60825,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Sup",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60958,7 +60837,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Sup",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60970,7 +60849,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Fin",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -60982,22 +60861,10 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
-,
-                   {
-                       "id":  "p4775",
-                       "rank":  "Flt Lt",
-                       "name":  "MR Morgan",
-                       "course":  "jc",
-                       "cohort":  "JD 31",
-                       "svc":  "NA",
-                       "afs":  "Plt",
-                       "service":  "Air Force",
-                       "country":  "Nigeria",
-                       "remarks":  "B"
-                   }
+
 ,
                    {
                        "id":  "p4776",
@@ -61007,7 +60874,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Pilot",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61019,7 +60886,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -61032,7 +60899,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61044,7 +60911,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Admin",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61056,7 +60923,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Int",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61068,7 +60935,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Engr",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61080,7 +60947,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Fin",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61092,7 +60959,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Wks",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61104,7 +60971,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "ATC",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61116,7 +60983,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Amt",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61128,7 +60995,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Fin",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -61140,7 +61007,7 @@ const ALUMNI =
                        "cohort":  "JD 31",
                        "svc":  "N/A",
                        "afs":  "Med",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -61177,7 +61044,7 @@ const ALUMNI =
                        "cohort":  "JD 30",
                        "svc":  "N/A",
                        "afs":  "Pilot",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -63360,7 +63227,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63372,7 +63239,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63384,7 +63251,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63396,7 +63263,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63408,7 +63275,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63420,7 +63287,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63432,7 +63299,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63444,7 +63311,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63456,7 +63323,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63468,7 +63335,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63480,7 +63347,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63492,7 +63359,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63504,7 +63371,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63516,7 +63383,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63528,7 +63395,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63540,7 +63407,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63552,7 +63419,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63564,7 +63431,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63576,7 +63443,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63588,7 +63455,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -63601,7 +63468,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63613,7 +63480,7 @@ const ALUMNI =
                        "cohort":  "JD 24",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63625,7 +63492,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -63638,7 +63505,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63650,7 +63517,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63662,7 +63529,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63686,7 +63553,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63698,7 +63565,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63710,7 +63577,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63722,7 +63589,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63746,7 +63613,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63758,7 +63625,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63770,7 +63637,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63806,7 +63673,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63818,7 +63685,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63866,7 +63733,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63878,7 +63745,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63890,7 +63757,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63902,7 +63769,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63914,7 +63781,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -63927,7 +63794,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63939,7 +63806,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63951,7 +63818,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63975,7 +63842,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -63987,7 +63854,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64023,7 +63890,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64035,7 +63902,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64047,7 +63914,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64059,7 +63926,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64095,7 +63962,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64107,7 +63974,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64119,7 +63986,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64131,7 +63998,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64143,7 +64010,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64155,7 +64022,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -64168,7 +64035,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64180,7 +64047,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64192,7 +64059,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -64205,7 +64072,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64217,7 +64084,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64241,7 +64108,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -64254,7 +64121,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64266,7 +64133,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64278,7 +64145,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64290,7 +64157,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64302,7 +64169,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64314,7 +64181,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64338,7 +64205,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64350,7 +64217,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64386,7 +64253,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64398,7 +64265,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64434,7 +64301,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64446,7 +64313,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64482,7 +64349,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64507,7 +64374,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -64520,7 +64387,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64532,7 +64399,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64544,7 +64411,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64556,7 +64423,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64568,7 +64435,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64592,7 +64459,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64616,7 +64483,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64628,7 +64495,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64652,7 +64519,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64664,7 +64531,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64676,7 +64543,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64700,7 +64567,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64712,7 +64579,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64724,7 +64591,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64736,7 +64603,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64748,7 +64615,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64760,7 +64627,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64796,7 +64663,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64808,7 +64675,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64820,7 +64687,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64832,7 +64699,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64870,7 +64737,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64882,7 +64749,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64906,7 +64773,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64930,7 +64797,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64942,7 +64809,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -64955,7 +64822,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -64991,7 +64858,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65016,7 +64883,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65041,7 +64908,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65078,7 +64945,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65102,7 +64969,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65114,7 +64981,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65126,7 +64993,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65150,7 +65017,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65248,7 +65115,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65260,7 +65127,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65273,7 +65140,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65297,7 +65164,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65333,7 +65200,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65345,7 +65212,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65357,7 +65224,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65382,7 +65249,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65443,7 +65310,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65492,7 +65359,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65517,7 +65384,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65530,7 +65397,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65555,7 +65422,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65567,7 +65434,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65579,7 +65446,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65591,7 +65458,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65604,7 +65471,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65616,7 +65483,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65628,7 +65495,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65640,7 +65507,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65652,7 +65519,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65676,7 +65543,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65725,7 +65592,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65749,7 +65616,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65761,7 +65628,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65773,7 +65640,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65797,7 +65664,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65834,7 +65701,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65847,7 +65714,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65859,7 +65726,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65871,7 +65738,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65884,7 +65751,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65896,7 +65763,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65920,7 +65787,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -65957,7 +65824,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65970,7 +65837,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -65983,7 +65850,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66007,7 +65874,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66019,7 +65886,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66055,7 +65922,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66068,7 +65935,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66092,7 +65959,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66116,7 +65983,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66128,7 +65995,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66153,7 +66020,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66165,7 +66032,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66190,7 +66057,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66203,7 +66070,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66215,7 +66082,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66227,7 +66094,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66251,7 +66118,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66275,7 +66142,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66299,7 +66166,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66311,7 +66178,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66347,7 +66214,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66359,7 +66226,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66395,7 +66262,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66419,7 +66286,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66431,7 +66298,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66455,7 +66322,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66479,7 +66346,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66491,7 +66358,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66503,7 +66370,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66551,7 +66418,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66563,7 +66430,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66587,7 +66454,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66600,7 +66467,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66624,7 +66491,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66636,7 +66503,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66660,7 +66527,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66697,7 +66564,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66722,7 +66589,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66735,7 +66602,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66771,7 +66638,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66783,7 +66650,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66795,7 +66662,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66808,7 +66675,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -66821,7 +66688,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66833,7 +66700,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66857,7 +66724,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66881,7 +66748,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66917,7 +66784,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66929,7 +66796,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66953,7 +66820,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66977,7 +66844,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -66989,7 +66856,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67001,7 +66868,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67013,7 +66880,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67025,7 +66892,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67037,7 +66904,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67073,7 +66940,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67098,7 +66965,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67110,7 +66977,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67122,7 +66989,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67147,7 +67014,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67160,7 +67027,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67172,7 +67039,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67184,7 +67051,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67196,7 +67063,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67208,7 +67075,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67244,7 +67111,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67256,7 +67123,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67268,7 +67135,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67280,7 +67147,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67292,7 +67159,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67304,7 +67171,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67316,7 +67183,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67328,7 +67195,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67340,7 +67207,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67389,7 +67256,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67413,7 +67280,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67437,7 +67304,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67449,7 +67316,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67461,7 +67328,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67473,7 +67340,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67485,7 +67352,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67497,7 +67364,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67509,7 +67376,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67533,7 +67400,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67569,7 +67436,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67593,7 +67460,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67630,7 +67497,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67643,7 +67510,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67680,7 +67547,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67692,7 +67559,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67704,7 +67571,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67716,7 +67583,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67728,7 +67595,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67752,7 +67619,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67776,7 +67643,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67788,7 +67655,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67800,7 +67667,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67848,7 +67715,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67861,7 +67728,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67873,7 +67740,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -67922,7 +67789,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67946,7 +67813,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -67958,7 +67825,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68007,7 +67874,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68019,7 +67886,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68032,7 +67899,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68044,7 +67911,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68056,7 +67923,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68068,7 +67935,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68080,7 +67947,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68093,7 +67960,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68117,7 +67984,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68141,7 +68008,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68165,7 +68032,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68177,7 +68044,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68213,7 +68080,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68225,7 +68092,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68273,7 +68140,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68285,7 +68152,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68297,7 +68164,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68357,7 +68224,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68369,7 +68236,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68381,7 +68248,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68394,7 +68261,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68406,7 +68273,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68455,7 +68322,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68467,7 +68334,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68479,7 +68346,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68491,7 +68358,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68503,7 +68370,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/79",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68527,7 +68394,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68539,7 +68406,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/82",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68563,7 +68430,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/84",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68588,7 +68455,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68601,7 +68468,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68626,7 +68493,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68638,7 +68505,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68650,7 +68517,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/85",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68699,7 +68566,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68711,7 +68578,7 @@ const ALUMNI =
                        "cohort":  "AFJSC 2/86",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68723,7 +68590,7 @@ const ALUMNI =
                        "cohort":  "JD 23",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
 ,
@@ -68747,7 +68614,7 @@ const ALUMNI =
                        "cohort":  "JCSC 2/81",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria",
                        "rankImg":  "assets/img/ranks/sqn-ldr.png"
                    }
@@ -68760,7 +68627,7 @@ const ALUMNI =
                        "cohort":  "JCSC 1/83",
                        "svc":  "N/A",
                        "afs":  "NAF",
-                       "service":  "Civilian",
+                       "service":  "Air Force",
                        "country":  "Nigeria"
                    }
                ]
