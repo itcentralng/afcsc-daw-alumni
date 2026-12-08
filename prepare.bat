@@ -1,12 +1,21 @@
 @echo off
 setlocal
 
-rem Run once on the kiosk PC to create a Desktop shortcut.
+rem ============================================================
+rem  Run this ONCE after copying the app folder onto the kiosk PC.
+rem  It creates a Desktop shortcut that launches run.bat through
+rem  cmd.exe, which is what lets Windows allow the shortcut to be
+rem  pinned to the taskbar afterwards (Windows blocks pinning .bat
+rem  files directly, but allows pinning a shortcut whose target is
+rem  an .exe such as cmd.exe).
+rem ============================================================
+
 set "SCRIPT_DIR=%~dp0"
 set "TARGET_BAT=%SCRIPT_DIR%run.bat"
-set "SHORTCUT_NAME=Alumni - SK Aneke Hall of Fame.lnk"
+set "SHORTCUT_NAME=Alumni.lnk"
 set "SHORTCUT_PATH=%USERPROFILE%\Desktop\%SHORTCUT_NAME%"
-set "VBS_PATH=%TEMP%\daw_alumni_shortcut.vbs"
+set "VBS_PATH=%TEMP%\al_make_shortcut.vbs"
+
 set "APP_ICON=%SCRIPT_DIR%assets\icons\app.ico"
 
 if not exist "%TARGET_BAT%" (
@@ -18,10 +27,8 @@ if not exist "%TARGET_BAT%" (
   exit /b 1
 )
 
-del "%USERPROFILE%\Desktop\DAW Alumni.lnk" >nul 2>&1
-del "%USERPROFILE%\Desktop\SK Aneke Hall of Fame - Alumni.lnk" >nul 2>&1
+echo Creating a Desktop shortcut for the Alumni screen...
 
-echo Creating a Desktop shortcut for Alumni - SK Aneke Hall of Fame...
 > "%VBS_PATH%" echo Set oWS = WScript.CreateObject("WScript.Shell")
 >> "%VBS_PATH%" echo Set oLink = oWS.CreateShortcut("%SHORTCUT_PATH%")
 >> "%VBS_PATH%" echo oLink.TargetPath = "%COMSPEC%"
@@ -29,7 +36,7 @@ echo Creating a Desktop shortcut for Alumni - SK Aneke Hall of Fame...
 >> "%VBS_PATH%" echo oLink.WorkingDirectory = "%SCRIPT_DIR%"
 >> "%VBS_PATH%" echo oLink.WindowStyle = 7
 >> "%VBS_PATH%" echo oLink.IconLocation = "%APP_ICON%"
->> "%VBS_PATH%" echo oLink.Description = "Launch Alumni, the SK Aneke Hall of Fame kiosk"
+>> "%VBS_PATH%" echo oLink.Description = "Launch the Alumni kiosk"
 >> "%VBS_PATH%" echo oLink.Save
 
 cscript //nologo "%VBS_PATH%"

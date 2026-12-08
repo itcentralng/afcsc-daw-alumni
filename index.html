@@ -1,19 +1,200 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101d2c">
-  <title>Alumni - SK Aneke Hall of Fame | Department of Air Warfare</title>
-  <link rel="icon" href="assets/icons/app.ico">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alumni — AFCSC Jaji</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <main class="welcome" aria-labelledby="page-title">
-    <p class="eyebrow">SK Aneke Hall of Fame</p>
-    <h1 id="page-title">Alumni</h1>
-    <p class="subtitle">Department of Air Warfare</p>
-    <p class="status">This screen is ready for alumni stories.</p>
-  </main>
+<div id="stage">
+
+  <!-- ============================ HOME ============================ -->
+  <section id="home" class="screen">
+
+    <div class="bg-stack" id="bg-stack"></div>
+    <div class="grain"></div>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+
+    <header class="bar">
+      <div class="brand">
+        <img class="brand-mark" src="assets/img/logos/afcsc.jpg" alt="">
+        <div>
+          <div class="brand-top">Armed Forces Command and Staff College · Jaji</div>
+          <div class="brand-name">Alumni</div>
+        </div>
+      </div>
+      <button class="kiosk-close" id="close-app" aria-label="Close the kiosk" title="Close">
+        <svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+    </header>
+
+    <div class="home-body">
+      <div class="home-kicker">Department of Air Warfare</div>
+      <h1 class="home-title">Choose your course</h1>
+      <p class="home-sub">Two courses, one college. Tap a course to enter its roll.</p>
+      <button class="search-open home-search-open" id="home-search-open" aria-label="Search all alumni">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <span>Find an alumnus</span>
+      </button>
+
+      <div class="course-options" id="course-options">
+        <button class="course-card course-card--senior" data-course="sc">
+          <span class="cc-ghost">SC</span>
+          <span class="cc-badges" data-badges="sc"></span>
+          <span class="cc-name">Senior Course</span>
+          <span class="cc-count" data-count="sc"></span>
+          <span class="cc-enter">Enter course <b>→</b></span>
+        </button>
+
+        <button class="course-card course-card--junior" data-course="jc">
+          <span class="cc-ghost">JC</span>
+          <span class="cc-badges" data-badges="jc"></span>
+          <span class="cc-name">Junior Course</span>
+          <span class="cc-count" data-count="jc"></span>
+          <span class="cc-enter">Enter course <b>→</b></span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="home-foot">
+      <span class="home-foot-line"></span>
+      <span>The roll of the Department of Air Warfare</span>
+      <span class="home-foot-line"></span>
+    </footer>
+
+    <div class="kiosk-hint" id="kiosk-hint">Press <b>Alt</b> + <b>F4</b> to close the kiosk</div>
+
+    <div class="exit-panel" id="exit-panel">
+      <div class="exit-box">
+        <div class="exit-mark">AFCSC · Jaji</div>
+        <div class="exit-title">Closing the kiosk</div>
+        <p class="exit-copy">If this screen is still here in a moment, the kiosk was started without its watcher —
+          press <b>Alt</b> + <b>F4</b> to close the window.</p>
+        <button class="exit-back" id="exit-back">Return to the screen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ COURSE ============================ -->
+  <section id="course" class="screen is-hidden">
+    <div class="course-bg">
+      <div class="course-bg-img" id="course-bg-img"></div>
+      <div class="course-scrim"></div>
+    </div>
+    <div class="grain"></div>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+
+    <header class="bar bar--course">
+      <button class="nav-btn" id="course-back" aria-label="Back to courses">
+        <svg class="back-ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+        <span>Courses</span>
+      </button>
+
+      <div class="course-head">
+        <div class="brand-top">Department of Air Warfare</div>
+        <div class="brand-name" id="course-title">Senior Course</div>
+      </div>
+
+      <div class="course-tools">
+        <button class="search-open" id="search-open" aria-label="Search all alumni">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <span>Find an alumnus</span>
+        </button>
+        <span class="course-count" id="course-count"></span>
+      </div>
+    </header>
+
+    <nav class="rank-nav" id="rank-nav" aria-label="Jump to cohort"></nav>
+
+    <div class="book-stage" id="book-stage">
+      <div class="course-wall" id="course-wall"></div>
+      <div class="page-curtain" id="page-curtain" aria-hidden="true">
+        <div class="page-curtain-front"></div>
+        <div class="page-curtain-back"></div>
+      </div>
+      <button class="page-step page-step--prev" id="page-prev" aria-label="Previous page">
+        <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
+      </button>
+      <button class="page-step page-step--next" id="page-next" aria-label="Next page">
+        <svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+      <div class="book-progress" id="book-progress" aria-live="polite"></div>
+    </div>
+
+  </section>
+
+  <!-- ============================ SEARCH ============================ -->
+  <section id="search-screen" class="screen search-screen is-hidden" aria-label="Alumni search" aria-hidden="true">
+    <div class="search-screen-bg"></div>
+    <div class="grain"></div>
+    <div class="frame"><i></i><i></i><i></i><i></i></div>
+
+    <header class="search-page-header">
+      <button class="nav-btn" id="search-back" aria-label="Back to previous screen">
+        <svg class="back-ico" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></svg>
+        <span>Back</span>
+      </button>
+      <div class="search-page-brand">
+        <span>AFCSC · JAJI</span>
+        <b>Alumni directory</b>
+      </div>
+      <div class="search-total" id="search-result-count" aria-live="polite">All courses</div>
+    </header>
+
+    <main class="search-page-body">
+      <aside class="search-keyboard-side">
+        <div class="search-keyboard-heading">
+          <b>On-screen keyboard</b>
+          <span>Tap the keys to search</span>
+        </div>
+        <div class="directory-search-field">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+          <input id="directory-search" type="text" placeholder="Search by name…" autocomplete="off" spellcheck="false" readonly aria-label="Search alumni by name">
+          <button class="directory-search-clear" id="directory-search-clear" aria-label="Clear search">Clear</button>
+        </div>
+        <div class="keyboard" id="keyboard" aria-hidden="false">
+          <div class="kb-panel">
+            <div class="kb-rows" id="kb-rows"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="search-directory-side" aria-label="Search results">
+        <div class="search-page-intro">
+          <div class="search-kicker">Department of Air Warfare</div>
+          <h1>Find an alumnus</h1>
+          <p>Search names across every course. Each result shows the alumnus’s course and cohort.</p>
+        </div>
+
+        <div class="search-result-meta">
+          <span id="search-result-meta">Start typing to search all alumni.</span>
+          <button class="search-load-more is-hidden" id="search-load-more"></button>
+        </div>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+      </section>
+    </main>
+  </section>
+
+  <!-- ============================ DETAIL ============================ -->
+  <section id="detail" class="screen is-hidden">
+    <div class="detail-scrim" id="detail-scrim"></div>
+    <div class="detail-card" id="detail-card"></div>
+  </section>
+
+  <!-- ============================ WARP ============================ -->
+  <div id="warp" class="warp is-hidden" aria-hidden="true">
+    <div class="warp-rings"></div>
+    <div class="warp-lines"></div>
+    <div class="warp-flash" id="warp-flash"></div>
+  </div>
+
+</div>
+
+<script>window.onerror=function(m,u,l,c,e){document.title=("ERR "+m+" :: "+((e&&e.stack)||"")).slice(0,180);};</script>
+<script src="assets/js/gsap.min.js"></script>
+<script src="data/alumni.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>

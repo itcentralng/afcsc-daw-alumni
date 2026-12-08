@@ -1,27 +1,31 @@
-# Alumni
+# Alumni — AFCSC Jaji
 
-**SK Aneke Hall of Fame · Department of Air Warfare · Armed Forces Command and Staff College, Nigeria**
+Hall of Fame kiosk screen for the Department of Air Warfare, featuring the
+Senior Course alumni roll grouped by cohort and a global alumni directory.
 
-A blank, offline kiosk shell for the Alumni section of the Department of Air
-Warfare Hall of Fame. The screen currently shows a simple placeholder; alumni
-content can be added as it is prepared.
-
-## Running on the kiosk
-
-1. Copy the folder onto the kiosk PC.
-2. Run `prepare.bat` once to create a Desktop shortcut (then pin it to the taskbar).
-3. Launch with the shortcut or `run.bat`. It opens Microsoft Edge in full-screen kiosk mode.
-4. To update later, run `update.bat`. It closes the kiosk, fast-forward updates from the configured GitHub branch, and restarts it. Git and an internet connection are required; local changes that prevent a safe update are left untouched.
-
-For development, open `index.html` in any modern browser.
+## Run
+- `run.bat` — Edge kiosk, fullscreen.
+- `prepare.bat` — once, puts a shortcut on the Desktop.
+- No server, no build, no network. `index.html` also opens in a tab.
 
 ## Structure
+1. **Courses** — choose the Senior or Junior Course.
+2. **Cohort book** — one cohort spread is shown at a time, ordered by course
+   number. Alumni cards stack in large single columns on
+   each leaf; larger cohorts continue across multiple spreads. Turn pages with
+   the arrows or jump from the horizontal cohort rail; a metallic gold leaf
+   flips across the spread.
+3. **Alumni directory** — search names across all courses in a dedicated view.
+   The on-screen keyboard and search field share one panel beside a darker,
+   vertical results list; each result identifies the alumnus’s course and cohort.
+4. **Profile** — rank insignia, name, cohort, branch or trade, service number,
+   and service.
 
-```
-index.html       the placeholder alumni screen
-styles.css       kiosk layout and appearance
-assets/icons/    Nigerian Air Force app icon
-run.bat          opens the screen in Edge kiosk mode
-prepare.bat      creates a Desktop shortcut
-update.bat       fetches and applies updates from GitHub
-```
+## Data
+`data/alumni.js` — the alumni dataset. Cohort labels are the grouping source; the
+app does not infer calendar years. Every profile renders without a photograph:
+the rank insignia stands in for the portrait, and a typographic plate is used
+where no insignia was supplied.
+
+## Dev flags
+`?snap=sc | jc | search | detail | kb` freezes a state for review.
