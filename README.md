@@ -7,6 +7,8 @@ Senior Course alumni roll grouped by cohort and a global alumni directory.
 - `run.bat` — Edge kiosk, fullscreen.
 - `prepare.bat` — once, puts a shortcut on the Desktop.
 - No server, no build, no network. `index.html` also opens in a tab.
+- Backgrounds and portraits load on demand; screen changes use lightweight gold
+  curtain wipes for smoother playback on lower-powered display computers.
 
 ## Structure
 1. **Courses** — choose the Senior or Junior Course.

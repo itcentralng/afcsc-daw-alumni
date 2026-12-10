@@ -1,8 +1,8 @@
 /* =========================================================================
    SK Aneke Hall of Fame · Department of Air Warfare.
    Home -> course book or global directory -> profile.
-   Plain JS + bundled GSAP. CSS keyframes handle the looping ambience
-   (Ken Burns, grain); GSAP drives the choreographed sequences.
+   Plain JS + bundled GSAP. Background photos are loaded on demand and
+   screen transitions avoid expensive full-screen effects.
    ========================================================================= */
 (function () {
   'use strict';
@@ -19,8 +19,14 @@
   var PEOPLE = ALUMNI.people || [];
   var byId = {};
   PEOPLE.forEach(function (p) { byId[p.id] = p; });
+  var SEARCH_INDEX = PEOPLE.map(function (person) {
+    return { person: person, name: person.name.toLowerCase() };
+  }).sort(function (a, b) { return a.person.name.localeCompare(b.person.name); });
 
   var SNAP = /[?&]snap=/.test(location.search);
+  function prefersReducedMotion() {
+    return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  }
 
   /* ------------------------------------------------------------ rank meta */
   var RANK_LABEL = {
@@ -127,7 +133,6 @@
   var course = document.getElementById('course');
   var searchScreen = document.getElementById('search-screen');
   var detail = document.getElementById('detail');
-  var warp = document.getElementById('warp');
 
   function initHome() {
     var sc = PEOPLE.filter(function (p) { return p.course === 'sc'; });
@@ -166,13 +171,44 @@
   var BG = ['parade', 'hall', 'flight', 'cockpit', 'tarmac', 'salute', 'podium', 'line', 'handshake'];
   var bgStack = document.getElementById('bg-stack');
   bgStack.innerHTML = BG.map(function (b, i) {
-    return '<div class="bg-layer' + (i === 0 ? ' is-on' : '') + '" style="background-image:url(assets/img/bg/' + b + '.jpg)"></div>';
+    return '<div class="bg-layer" data-background="' + b + '"></div>';
   }).join('');
   var bgLayers = Array.prototype.slice.call(bgStack.querySelectorAll('.bg-layer'));
   var bgIndex = 0;
+  var bgLoading = false;
+  function showBackground(index) {
+    if (bgLoading || !bgLayers[index]) return;
+    var layer = bgLayers[index];
+    if (layer.getAttribute('data-loaded') === 'true') {
+      var previousIndex = bgIndex;
+      bgLayers.forEach(function (item, i) { item.classList.toggle('is-on', i === index); });
+      bgIndex = index;
+      if (previousIndex !== index) {
+        window.setTimeout(function () {
+          if (bgIndex !== previousIndex) {
+            bgLayers[previousIndex].style.backgroundImage = 'none';
+            bgLayers[previousIndex].removeAttribute('data-loaded');
+          }
+        }, 850);
+      }
+      return;
+    }
+    bgLoading = true;
+    var image = new Image();
+    image.decoding = 'async';
+    image.onload = function () {
+      layer.style.backgroundImage = 'url(assets/img/bg/' + layer.getAttribute('data-background') + '.jpg)';
+      layer.setAttribute('data-loaded', 'true');
+      bgLoading = false;
+      showBackground(index);
+    };
+    image.onerror = function () { bgLoading = false; };
+    image.src = 'assets/img/bg/' + layer.getAttribute('data-background') + '.jpg';
+  }
+  showBackground(0);
   setInterval(function () {
-    bgIndex = (bgIndex + 1) % bgLayers.length;
-    bgLayers.forEach(function (l, k) { l.classList.toggle('is-on', k === bgIndex); });
+    if (home.classList.contains('is-hidden') || transitioning || bgLoading) return;
+    showBackground((bgIndex + 1) % bgLayers.length);
   }, 9000);
 
   /* ----------------------------------------------------------- course wall */
@@ -180,11 +216,13 @@
   var courseTitle = document.getElementById('course-title');
   var courseCount = document.getElementById('course-count');
   var courseBgImg = document.getElementById('course-bg-img');
-  var pageCurtain = document.getElementById('page-curtain');
   var pagePrev = document.getElementById('page-prev');
   var pageNext = document.getElementById('page-next');
   var bookProgress = document.getElementById('book-progress');
   var rankNav = document.getElementById('rank-nav');
+  var transitionCurtain = document.getElementById('transition-curtain');
+  var transitionTitle = document.getElementById('transition-title');
+  var transitionMonogram = document.getElementById('transition-monogram');
   var directorySearch = document.getElementById('directory-search');
   var searchResultCount = document.getElementById('search-result-count');
   var searchResultMeta = document.getElementById('search-result-meta');
@@ -193,6 +231,7 @@
   var currentCourse = 'sc';
   var currentGroups = [];
   var pageGroups = [];
+  var courseDataCache = {};
   var activePageIndex = 0;
   var activeNavId = '';
   var pageTurning = false;
@@ -211,7 +250,7 @@
     var bestLabel = p.bestPosition ? '<span class="nc-best">BEST ' + p.bestPosition + '</span>' : '';
     return '<button class="name-card' + bestClass + '" data-person="' + p.id + '" data-name="' + p.name + '">' +
       (photo
-        ? '<span class="nc-img nc-img--photo"><img src="' + photo + '" alt="Portrait of ' + p.name + '" loading="lazy"></span>'
+        ? '<span class="nc-img nc-img--photo"><img src="' + photo + '" alt="Portrait of ' + p.name + '" loading="lazy" decoding="async"></span>'
         : '<span class="nc-img">' + (img
           ? '<img src="' + img + '" alt="' + p.rank + '">'
           : '<span class="mono">' + monoText(p.rank) + '</span>') + '</span>') +
@@ -236,7 +275,7 @@
       : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>';
     var studentVisual = portrait
       ? '<span class="podium-person-media">' +
-          '<span class="podium-portrait"><img src="' + portrait + '" alt="Portrait of ' + person.name + '"></span>' +
+          '<span class="podium-portrait"><img src="' + portrait + '" alt="Portrait of ' + person.name + '" loading="lazy" decoding="async"></span>' +
           insignia +
         '</span>'
       : insignia;
@@ -301,7 +340,11 @@
   function renderCourse(courseId) {
     cancelPageTurn();
     currentCourse = courseId;
-    var data = buildGroups(courseId);
+    var data = courseDataCache[courseId];
+    if (!data) {
+      data = buildGroups(courseId);
+      courseDataCache[courseId] = data;
+    }
     currentGroups = data.groups;
     pageGroups = currentGroups.slice();
     activePageIndex = 0;
@@ -461,7 +504,10 @@
     if (!pageTurning) return;
     if (pageTurnTimeline) pageTurnTimeline.kill();
     pageTurnTimeline = null;
-    gsap.set(pageCurtain, { display: 'none', rotationY: 0, opacity: 1 });
+    transitionCurtain.classList.add('is-hidden');
+    transitionCurtain.classList.remove('transition-curtain--course');
+    transitionCurtain.classList.remove('transition-curtain--ltr');
+    gsap.set(transitionCurtain, { xPercent: 100 });
     pageTurning = false;
     updatePageControls();
   }
@@ -470,37 +516,36 @@
     var group = pageGroups[index];
     if (!group) return;
     if (pageTurning || index === activePageIndex) return;
-    var direction = index > activePageIndex ? 1 : -1;
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (prefersReducedMotion()) {
       activePageIndex = index;
       cohortSearchQuery = '';
       renderCurrentPage();
       return;
     }
+    var curtainStart = index < activePageIndex ? -100 : 100;
     pageTurning = true;
     updatePageControls();
-    gsap.set(pageCurtain, {
-      display: 'block',
-      opacity: 1,
-      rotationY: 0,
-      transformOrigin: direction > 0 ? 'left center' : 'right center'
-    });
+    transitionCurtain.classList.remove('transition-curtain--course');
+    transitionCurtain.classList.toggle('transition-curtain--ltr', curtainStart < 0);
+    transitionCurtain.classList.remove('is-hidden');
+    gsap.set(transitionCurtain, { xPercent: curtainStart });
     pageTurnTimeline = gsap.timeline({
       onComplete: function () {
-        gsap.set(pageCurtain, { display: 'none', rotationY: 0 });
+        transitionCurtain.classList.add('is-hidden');
+        transitionCurtain.classList.remove('transition-curtain--course');
+        transitionCurtain.classList.remove('transition-curtain--ltr');
+        gsap.set(transitionCurtain, { xPercent: 100 });
         pageTurning = false;
         pageTurnTimeline = null;
         updatePageControls();
       }
-    }).to(pageCurtain, {
-      rotationY: direction > 0 ? -180 : 180,
-      duration: .78,
-      ease: 'power2.inOut'
-    }, 0).call(function () {
-      activePageIndex = index;
-      cohortSearchQuery = '';
-      renderCurrentPage();
-    }, null, .38);
+    }).to(transitionCurtain, { xPercent: 0, duration: .24, ease: 'power2.in' }, 0)
+      .call(function () {
+        activePageIndex = index;
+        cohortSearchQuery = '';
+        renderCurrentPage();
+      }, null, .24)
+      .to(transitionCurtain, { xPercent: -curtainStart, duration: .3, ease: 'power2.out' }, .24);
   }
 
   function turnToPreviousPage() {
@@ -562,18 +607,15 @@
       '</div>';
 
     detail.classList.remove('is-hidden');
-    gsap.fromTo(detailScrim, { opacity: 0 }, { opacity: 1, duration: .35, ease: 'power2.out' });
-    gsap.fromTo(detailCard, { opacity: 0, scale: .84, y: 46, rotate: -1.4 },
-      { opacity: 1, scale: 1, y: 0, rotate: 0, duration: .55, ease: 'back.out(1.25)' });
-    gsap.fromTo('.detail-left', { opacity: 0, x: -34 }, { opacity: 1, x: 0, duration: .5, ease: 'power3.out', delay: .08 });
-    gsap.fromTo('.detail-right > *', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .55, stagger: .07, ease: 'power2.out', delay: .12 });
+    gsap.fromTo(detailScrim, { opacity: 0 }, { opacity: 1, duration: .45, ease: 'power1.out' });
+    gsap.fromTo(detailCard, { opacity: 0 }, { opacity: 1, duration: .55, ease: 'power1.out' });
 
     document.getElementById('detail-close').onclick = closeDetail;
   }
 
   function closeDetail() {
-    gsap.to(detailCard, { opacity: 0, scale: .92, y: 20, duration: .3, ease: 'power2.in' });
-    gsap.to(detailScrim, { opacity: 0, duration: .3, ease: 'power2.in', onComplete: function () {
+    gsap.to(detailCard, { opacity: 0, duration: .4, ease: 'power1.in' });
+    gsap.to(detailScrim, { opacity: 0, duration: .4, ease: 'power1.in', onComplete: function () {
       detail.classList.add('is-hidden');
     }});
   }
@@ -600,11 +642,9 @@
       return;
     }
 
-    var matches = PEOPLE.filter(function (person) {
-      return person.name.toLowerCase().indexOf(normalized) !== -1;
-    }).sort(function (a, b) {
-      return a.name.localeCompare(b.name);
-    });
+    var matches = SEARCH_INDEX.filter(function (entry) {
+      return entry.name.indexOf(normalized) !== -1;
+    }).map(function (entry) { return entry.person; });
     var shown = matches.slice(0, searchDisplayLimit);
     searchResultCount.textContent = matches.length + (matches.length === 1 ? ' match' : ' matches');
     searchResultMeta.textContent = matches.length > shown.length
@@ -628,7 +668,7 @@
       var photo = photoFor(person.id);
       return '<button class="search-result-card" data-person="' + person.id + '">' +
         (photo
-          ? '<span class="search-result-insignia search-result-insignia--photo"><img src="' + photo + '" alt="" loading="lazy"></span>'
+          ? '<span class="search-result-insignia search-result-insignia--photo"><img src="' + photo + '" alt="" loading="lazy" decoding="async"></span>'
           : '<span class="search-result-insignia">' + (img
             ? '<img src="' + img + '" alt="">'
             : '<span class="mono">' + monoText(person.rank) + '</span>') + '</span>') +
@@ -716,53 +756,49 @@
     renderSearchResults(searchQuery);
   });
 
-  /* ------------------------------------------- warp "suck-in" transition */
-  var warpLines = document.querySelector('#warp .warp-lines');
-  var warpRings = document.querySelector('#warp .warp-rings');
-  var warpFlash = document.getElementById('warp-flash');
+  /* ------------------------------------------ screen transitions */
   var transitioning = false;
 
-  function flashImpact() {
-    gsap.fromTo(warpFlash, { opacity: 1 }, { opacity: 0, duration: .3, ease: 'power1.out' });
-  }
-  /* clear every property GSAP may have touched so the home screen is
-     fully visible again on the way back */
   function resetScreens() {
-    gsap.set('#home .course-card', { clearProps: 'all' });
-    gsap.set('#home .bar, #home .home-body, #home .home-foot', { clearProps: 'all' });
-    gsap.set(home, { clearProps: 'opacity,scale' });
-    gsap.set(course, { clearProps: 'opacity,scale,rotation' });
+    gsap.set(home, { clearProps: 'opacity' });
+    gsap.set(course, { clearProps: 'opacity' });
+    gsap.set(transitionCurtain, { xPercent: 100 });
   }
 
-  function beginWarp() {
-    warp.classList.remove('is-hidden');
-    gsap.set(warp, { opacity: 0 });
-    gsap.set(warpLines, { scale: .25, opacity: 0, rotation: 0 });
-    gsap.set(warpRings, { scale: .2, opacity: 0 });
-    gsap.set(warpFlash, { opacity: 0 });
-  }
-
-  function goToCourse(courseId, cardEl) {
+  function goToCourse(courseId) {
     if (transitioning) return;
     transitioning = true;
     renderCourse(courseId);
 
-    gsap.set(course, { scale: 1.12, opacity: 0 });
-    course.classList.remove('is-hidden');
-    beginWarp();
+    if (prefersReducedMotion()) {
+      home.classList.add('is-hidden');
+      course.classList.remove('is-hidden');
+      transitioning = false;
+      resetScreens();
+      return;
+    }
 
-    var tl = gsap.timeline({ onComplete: function () { transitioning = false; resetScreens(); } });
-    if (cardEl) tl.to(cardEl, { scale: 1.35, opacity: 0, duration: .45, ease: 'power2.in' }, 0);
-    tl.to('#home .home-body, #home .home-foot', { opacity: 0, scale: .96, duration: .4, ease: 'power2.in' }, 0)
-      .to('#home .bar', { opacity: 0, y: -22, duration: .35, ease: 'power2.in' }, 0)
-      .to(warp, { opacity: 1, duration: .2 }, .24)
-      .to(warpLines, { scale: 2.2, opacity: 1, rotation: 130, duration: .55, ease: 'power2.in' }, .24)
-      .to(warpRings, { scale: 1.9, opacity: 1, duration: .5, ease: 'power2.in' }, .28)
-      .call(flashImpact, null, .6)
-      .add(function () { home.classList.add('is-hidden'); }, .62)
-      .to(warp, { opacity: 0, duration: .2 }, .64)
-      .add(function () { warp.classList.add('is-hidden'); }, .86)
-      .to(course, { scale: 1, opacity: 1, duration: .55, ease: 'power3.out' }, .66);
+    gsap.set(course, { opacity: 0 });
+    course.classList.remove('is-hidden');
+    transitionTitle.textContent = courseId === 'sc' ? 'Senior Course' : 'Junior Course';
+    transitionMonogram.textContent = courseId.toUpperCase();
+    transitionCurtain.classList.add('transition-curtain--course');
+    transitionCurtain.classList.remove('is-hidden');
+    gsap.set(transitionCurtain, { xPercent: 100 });
+    var tl = gsap.timeline({ onComplete: function () {
+      home.classList.add('is-hidden');
+      transitionCurtain.classList.add('is-hidden');
+      transitionCurtain.classList.remove('transition-curtain--course');
+      transitioning = false;
+      resetScreens();
+    }});
+    tl.to(home, { opacity: 0, duration: .65, ease: 'power1.inOut' }, 0)
+      .to(transitionCurtain, { xPercent: 0, duration: .58, ease: 'power2.in' }, 0)
+      .call(function () {
+        home.classList.add('is-hidden');
+        gsap.set(course, { opacity: 1 });
+      }, null, .58)
+      .to(transitionCurtain, { xPercent: -100, duration: .72, ease: 'power2.out' }, 1.03);
   }
 
   function goHome() {
@@ -770,33 +806,40 @@
     transitioning = true;
     cancelPageTurn();
 
-    // home is display:none while on the course screen - clear GSAP props,
-    // prime it invisible, then reveal it before animating back in
+    if (prefersReducedMotion()) {
+      course.classList.add('is-hidden');
+      home.classList.remove('is-hidden');
+      transitioning = false;
+      resetScreens();
+      return;
+    }
+
     resetScreens();
     gsap.set(home, { opacity: 0 });
     home.classList.remove('is-hidden');
-    beginWarp();
+    transitionCurtain.classList.remove('is-hidden');
+    transitionCurtain.classList.remove('transition-curtain--course');
+    gsap.set(transitionCurtain, { xPercent: 100 });
 
     var tl = gsap.timeline({ onComplete: function () {
       transitioning = false;
+      transitionCurtain.classList.add('is-hidden');
       resetScreens();
     }});
-    tl.to(course, { scale: 1.1, opacity: 0, duration: .4, ease: 'power2.in' }, 0)
-      .to(warp, { opacity: 1, duration: .2 }, .28)
-      .to(warpLines, { scale: 2.2, opacity: 1, rotation: 0, duration: .5, ease: 'power2.in' }, .28)
-      .to(warpRings, { scale: 1.9, opacity: 1, duration: .45, ease: 'power2.in' }, .32)
-      .call(flashImpact, null, .56)
-      .add(function () { course.classList.add('is-hidden'); }, .58)
-      .to(warp, { opacity: 0, duration: .2 }, .62)
-      .add(function () { warp.classList.add('is-hidden'); }, .84)
-      .to(home, { opacity: 1, duration: .5, ease: 'power3.out' }, .64);
+    tl.to(course, { opacity: 0, duration: .65, ease: 'power1.inOut' }, 0)
+      .to(transitionCurtain, { xPercent: 0, duration: .58, ease: 'power2.in' }, 0)
+      .call(function () {
+        course.classList.add('is-hidden');
+        gsap.set(home, { opacity: 1 });
+      }, null, .58)
+      .to(transitionCurtain, { xPercent: -100, duration: .72, ease: 'power2.out' }, .58);
   }
 
   /* ------------------------------------------------------------ events */
   document.getElementById('course-options').addEventListener('click', function (e) {
     var card = e.target.closest('.course-card');
     if (!card) return;
-    goToCourse(card.getAttribute('data-course'), card);
+    goToCourse(card.getAttribute('data-course'));
   });
 
   document.getElementById('course-back').addEventListener('click', goHome);

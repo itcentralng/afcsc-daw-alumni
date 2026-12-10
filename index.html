@@ -15,7 +15,6 @@
   <section id="home" class="screen">
 
     <div class="bg-stack" id="bg-stack"></div>
-    <div class="grain"></div>
     <div class="frame"><i></i><i></i><i></i><i></i></div>
 
     <header class="bar">
@@ -86,7 +85,6 @@
       <div class="course-bg-img" id="course-bg-img"></div>
       <div class="course-scrim"></div>
     </div>
-    <div class="grain"></div>
     <div class="frame"><i></i><i></i><i></i><i></i></div>
 
     <header class="bar bar--course">
@@ -114,10 +112,6 @@
 
     <div class="book-stage" id="book-stage">
       <div class="course-wall" id="course-wall"></div>
-      <div class="page-curtain" id="page-curtain" aria-hidden="true">
-        <div class="page-curtain-front"></div>
-        <div class="page-curtain-back"></div>
-      </div>
       <button class="page-step page-step--prev" id="page-prev" aria-label="Previous cohort">
         <svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>
       </button>
@@ -132,7 +126,6 @@
   <!-- ============================ SEARCH ============================ -->
   <section id="search-screen" class="screen search-screen is-hidden" aria-label="Alumni search" aria-hidden="true">
     <div class="search-screen-bg"></div>
-    <div class="grain"></div>
     <div class="frame"><i></i><i></i><i></i><i></i></div>
 
     <header class="search-page-header">
@@ -190,11 +183,16 @@
     <div class="detail-card" id="detail-card"></div>
   </section>
 
-  <!-- ============================ WARP ============================ -->
-  <div id="warp" class="warp is-hidden" aria-hidden="true">
-    <div class="warp-rings"></div>
-    <div class="warp-lines"></div>
-    <div class="warp-flash" id="warp-flash"></div>
+  <div id="transition-curtain" class="transition-curtain is-hidden" aria-hidden="true">
+    <div class="transition-plaque">
+      <span class="cc-ghost" id="transition-monogram"></span>
+      <div class="transition-identity">
+        <img src="assets/img/logos/naf.png" alt="">
+        <div class="transition-copy">
+          <b id="transition-title"></b>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>
